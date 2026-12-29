@@ -32,7 +32,7 @@ The website for complexitykids.org. Plain HTML, CSS, and JavaScript, with no bui
 
 ## License
 
-© 2026 Complexity Group
+© 2024–2026 Complexity Group
 
 The code, drawings, and text of this website are free software: you can redistribute them and modify them under the terms of the GNU General Public License, version 3, as published by the Free Software Foundation. They come without any warranty. The full text is in [LICENSE](LICENSE).
 
