@@ -14,7 +14,7 @@ const neurons=()=>{const sky=document.querySelector("#sky");if(!sky||root.datase
  sky.insertAdjacentHTML("afterbegin",'<canvas id="net" tabindex="0" role="img" aria-label="Moving network. Complexity science terms, shown as neurons. Use the arrow keys to turn it, or choose a term from the menu."></canvas>');
  sky.insertAdjacentHTML("beforeend",'<div id="groups" role="group" aria-label="View one category of terms"></div><div id="tools" role="group" aria-label="Network controls"><select id="go" aria-label="Choose a term"></select><button type="button" id="way">Find a path</button><button type="button" id="out" aria-label="Zoom out">−</button><button type="button" id="in" aria-label="Zoom in">+</button><button type="button" id="pause">Pause</button><button type="button" id="reset">Reset</button></div><section id="panel" aria-label="Details" hidden></section>');
  add("neurons-terms.js","neurons.js")};
-document.addEventListener("DOMContentLoaded",()=>{wear(age);carry();neurons();
+document.addEventListener("DOMContentLoaded",()=>{wear(age);carry();neurons();for(const y of document.querySelectorAll(".year"))y.textContent=new Date().getFullYear();
  document.querySelector("#ages")?.addEventListener("click",e=>{const b=e.target.closest("[data-age]");if(!b)return;
   const url=new URL(location.href);url.hash="";
   if(keeps){localStorage.setItem("age",b.dataset.age);url.searchParams.delete("age")}else url.searchParams.set("age",b.dataset.age);

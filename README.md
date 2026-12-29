@@ -26,8 +26,7 @@ The website for complexitykids.org. Plain HTML, CSS, and JavaScript, with no bui
 
 ## Rules
 
-- Nothing on this site may name, or link to, the organization that runs the program. Check the text, page titles, descriptions, image descriptions, and links after every change.
-- `README.md` and `LICENSE` are for the repository only. The copyright line below names that organization, so leave both files out when putting the site online.
+- The copyright line in the footer names the organization that runs the program. Nothing else on this site may name it, and nothing may link to it. Check the text, page titles, descriptions, image descriptions, and links after every change.
 - The header and footer are repeated in every page. Change them in all six.
 
 ## License

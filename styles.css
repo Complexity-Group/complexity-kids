@@ -37,7 +37,7 @@ h1 em{font-style:normal}.g{flex:none;display:block;width:50px;height:50px;backgr
 .wave svg{height:120px!important}.foot{background:#d9d3c4;border-top:1.5px solid var(--ink);padding:0 var(--edge)}
 .cols{display:grid;grid-template-columns:2fr 1fr 1fr}.cols>div{padding:34px 32px 40px}.cols>div+div{border-left:1.5px solid var(--ink)}.cols .mark{padding-left:0}.cols .logo{font-size:2rem;gap:16px}.cols .logo .g{width:78px;height:78px}.cols .mark p{margin-top:16px;max-width:34ch}
 .cols h2{font:400 1.35rem/1.2 var(--hand);letter-spacing:0;margin-bottom:8px}.cols ul{list-style:none;margin:0;padding:0}.cols li a{display:inline-flex;align-items:center;min-height:40px;text-decoration:none;overflow-wrap:anywhere}.cols li a:hover{text-decoration:underline}
-.end{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1.5px solid var(--ink);padding:6px 0}.end a{display:inline-flex;align-items:center;min-height:44px}
+.end{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1.5px solid var(--ink);padding:6px 0}.end a{display:inline-flex;align-items:center;min-height:44px}@media(max-width:720px){.end{flex-wrap:wrap;gap:0 16px}.end>span{flex:0 0 100%;padding-top:10px}}
 @media(max-width:860px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols .mark{grid-column:1/-1;padding:28px 0 24px}.cols>div+div{border-left:0;border-top:1.5px solid var(--ink);padding:22px 0 26px}.cols>div+div+div{border-left:1.5px solid var(--ink);padding-left:20px}}
 .wave{background:var(--page)}
 
