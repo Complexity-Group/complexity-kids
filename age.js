@@ -14,7 +14,7 @@ const name=a=>a==="adult"?"Adult":a.replace("-","–");
 const wear=a=>{age=LOOKS[a]?a:null;const now=age||"6-8";root.dataset.look=LOOKS[now];for(const b of document.querySelectorAll("[data-age]"))b.setAttribute("aria-pressed",b.dataset.age===now);const t=document.querySelector("#who-tab");if(t)t.textContent=now==="adult"?"Adult":"Ages "+name(now)};
 wear(age);
 // Where a browser keeps nothing, the links carry the choice along
-const carry=()=>{if(!keeps&&age)for(const a of document.querySelectorAll('a[href*=".html"]')){const u=new URL(a.getAttribute("href"),location.href);if(u.origin===location.origin){u.searchParams.set("age",age);a.href=u.href}}};
+const carry=()=>{if(!keeps&&age)for(const a of document.querySelectorAll('a[href]:not([href^="#"],[href^="mailto:"])')){const u=new URL(a.getAttribute("href"),location.href);if(u.origin===location.origin){u.searchParams.set("age",age);a.href=u.href}}};
 const add=(...files)=>files.reduce((p,f)=>p.then(()=>new Promise(r=>{const s=document.createElement("script");s.src=f;s.onload=r;document.body.append(s)})),Promise.resolve());
 // The network of terms behind the headline, for adults only
 const neurons=()=>{const sky=document.querySelector("#sky");if(!sky||root.dataset.look!=="classic"||document.querySelector("#net"))return;
