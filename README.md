@@ -36,6 +36,7 @@ The website for complexitykids.org. Plain HTML, CSS, and JavaScript, with no bui
 
 ## Rules
 
+- Every page suits each age group in its words, not only in its look. Text that differs goes in elements of the class `for`, with the looks that show it: `<span class="for crayon badge">`. The looks are `crayon` (ages 0 to 5), `badge` (6 to 8), `network` (9 to 12), `poster` (13 to 18), and `classic` (adults). Each text needs all five, or a group sees nothing there. Dates, places, and what the privacy page promises have to say the same at every age. In `events.js`, the texts for younger visitors are under `ages`.
 - The copyright line in the footer names the organization that runs the program. Nothing else on this site may name it, and nothing may link to it. Check the text, page titles, descriptions, image descriptions, and links after every change.
 - Each page's head says what the page may load (Content-Security-Policy): files of this site, and Google Analytics. Only `books.html` may also reach Google for its sheet and missing covers. A new outside service, such as a donation button, has to be added there or it will not load.
 - Each page's head has its own title, description, and full address, for search engines and shared links. The lesson dates are also in the head of `series-six-water-lessons.html`.
