@@ -7,7 +7,7 @@ The website for complexitykids.org. Plain HTML, CSS, and JavaScript, with no bui
 | `index.html` | Home page: moving drawing, About and Calendar |
 | `water.html` | Water course and its six lessons |
 | `books.html` | Children's Books Advancing Complexity Thinking: the searchable list, the 17 ideas, six questions, and the team |
-| `hoops.html`, `hoops/` | No-Look Hoops, the typing game. `hoops/` is a copy of the [game-no-look-hoops](https://github.com/Complexity-Group/game-no-look-hoops) repository, without its tests. Change the game there, then copy it here |
+| `hoops/` | No-Look Hoops, the typing game, as a page of its own that the site links to. It is a copy of the [game-no-look-hoops](https://github.com/Complexity-Group/game-no-look-hoops) repository, without its tests. Change the game there, then copy it here |
 | `newsletter.html`, `contact.html`, `donate.html` | Pages in the menu |
 | `styles.css` | Colors, type, and layout for every page |
 | `looks.css` | The looks for ages 6 to 8, 9 to 12, 13 to 18, and adults. Ages 0 to 5 use `styles.css` alone |
@@ -29,7 +29,7 @@ The website for complexitykids.org. Plain HTML, CSS, and JavaScript, with no bui
 ## Rules
 
 - The copyright line in the footer names the organization that runs the program. Nothing else on this site may name it, and nothing may link to it. Check the text, page titles, descriptions, image descriptions, and links after every change.
-- The header and footer are repeated in every page. Change them in all seven.
+- The header and footer are repeated in every page. Change them in all six.
 
 ## License
 
