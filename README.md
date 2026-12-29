@@ -7,7 +7,9 @@ The website for complexitykids.org. Plain HTML, CSS, and JavaScript, with no bui
 | `index.html` | Home page: moving drawing, About and Calendar |
 | `series-six-water-lessons.html` | Water course and its six lessons |
 | `water.html` | The earlier address of the water course. It leads to the new one, `/series-six-water-lessons` (GitHub Pages shows a page without its `.html`) |
-| `books.html` | Children's Books Advancing Complexity Thinking: the searchable list, the 17 ideas, and the team |
+| `books.html` | Children's Books Advancing Complexity Thinking: the searchable list, the 17 ideas, and the team. Adults see a version of its own, in `#adult`; the sections with the class `young` are for the other age groups |
+| `books.css`, `adult-books.js` | What each version of the books page leaves out, and the layout, figures, search, and charts of the adult version |
+| `books-words.js` | The 17 ideas in words for ages 0 to 5, 6 to 8, 9 to 12, and 13 to 18 |
 | `game-no-look-hoops/` | No-Look Hoops, the typing game, as a page of its own that the site links to. It is a copy of the [game-no-look-hoops](https://github.com/Complexity-Group/game-no-look-hoops) repository, without its tests. Change the game there, then copy it here |
 | `newsletter.html`, `contact.html`, `donate.html` | Pages in the menu |
 | `grown-ups.html` | Privacy, for parents and educators, with a switch to stop counting visits. Linked in every footer |
