@@ -11,8 +11,8 @@ The website for complexitykids.org. Plain HTML, CSS, and JavaScript, with no bui
 | `newsletter.html`, `contact.html`, `donate.html` | Pages in the menu |
 | `styles.css` | Colors, type, and layout for every page |
 | `looks.css` | The looks for ages 6 to 8, 9 to 12, 13 to 18, and adults. Ages 0 to 5 use `styles.css` alone |
-| `age.js` | Remembers the age group chosen on the home page and sets the look on every page. `index.html?age=9-12` also sets it |
-| `marks/` | The logo mark for each look |
+| `age.js` | Asks visitors who arrive from elsewhere for their age group on a plain page, remembers it while they look around, and sets the look on every page. Links that end in `?age=adult` or `?age=9-12` set it without asking |
+| `marks/` | The logo mark for each look, and `plain.svg` for the page that asks for the age group |
 | `mascots/` | The brain mascot for each look. Adults have none yet |
 | `web.js` | The network to pull on, at the top of the home page for ages 9 to 12 |
 | `neurons.js`, `neurons-terms.js` | The network of terms at the top of the home page for adults |

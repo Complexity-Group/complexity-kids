@@ -1,4 +1,5 @@
 // The visitor's age group, chosen on the home page, decides which look the site has. It loads in the head, so that a page never shows the wrong look first.
+// Visitors who arrive from anywhere else see a plain page that asks for the age group first. Links that end in ?age= skip it.
 // The choice is kept in the visitor's own browser. A link such as index.html?age=9-12 also sets it.
 const LOOKS={"0-5":"crayon","6-8":"badge","9-12":"network","13-18":"poster",adult:"classic"};
 {
@@ -7,6 +8,13 @@ try{if(LOOKS[asked]){localStorage.setItem("age",asked);
  // The address drops it once it is kept, so that going back to the page does not undo a later choice
  const u=new URL(location.href);u.searchParams.delete("age");try{history.replaceState(null,"",u.href)}catch(e){}}
 age=group(localStorage.getItem("age"))}catch(e){keeps=false;age=asked}
+// Has the visitor come from another page of this site, or gone back to one or reloaded it, after choosing?
+let ask=!LOOKS[asked];
+try{const how=performance.getEntriesByType("navigation")[0]?.type,host=u=>new URL(u).hostname.replace(/^www\./,""),went=sessionStorage.getItem("went");sessionStorage.removeItem("went");
+ if(LOOKS[asked])sessionStorage.setItem("chose","1");
+ if(LOOKS[age]&&(went||(document.referrer&&host(document.referrer)===host(location.href))||(how!=="navigate"&&sessionStorage.getItem("chose"))))ask=false}catch(e){}
+if(ask){age=null;root.dataset.ask=""}
+addEventListener("click",e=>{const a=e.target.closest?.("a[href]");if(a&&a.origin===location.origin&&!root.hasAttribute("data-ask"))try{sessionStorage.setItem("went","1")}catch(e){}});
 const wear=a=>{age=LOOKS[a]?a:null;root.dataset.look=LOOKS[age]||"crayon";for(const b of document.querySelectorAll("[data-age]"))b.setAttribute("aria-pressed",b.dataset.age===age)};
 wear(age);
 // Where a browser keeps nothing, the links carry the choice along
@@ -18,9 +26,16 @@ const neurons=()=>{const sky=document.querySelector("#sky");if(!sky||root.datase
  sky.insertAdjacentHTML("beforeend",'<div id="groups" role="group" aria-label="View one category of terms"></div><div id="tools" role="group" aria-label="Network controls"><select id="go" aria-label="Choose a term"></select><button type="button" id="way">Find a path</button><button type="button" id="out" aria-label="Zoom out">−</button><button type="button" id="in" aria-label="Zoom in">+</button><button type="button" id="pause">Pause</button><button type="button" id="reset">Reset</button></div><section id="panel" aria-label="Details" hidden></section>');
  add("neurons-terms.js","neurons.js")};
 document.addEventListener("DOMContentLoaded",()=>{wear(age);carry();neurons();for(const y of document.querySelectorAll(".year"))y.textContent=new Date().getFullYear();
- document.querySelector("#ages")?.addEventListener("click",e=>{const b=e.target.closest("[data-age]");if(!b)return;
-  const url=new URL(location.href);url.hash="";
+ const choose=e=>{const b=e.target.closest("[data-age]");if(!b)return;
+  const first=root.hasAttribute("data-ask"),url=new URL(location.href);if(!first)url.hash="";
   if(keeps){localStorage.setItem("age",b.dataset.age);url.searchParams.delete("age")}else url.searchParams.set("age",b.dataset.age);
   try{history.replaceState(null,"",url.href)}catch(e){}
-  wear(b.dataset.age);carry();neurons();dispatchEvent(new Event("resize"))})});
+  try{sessionStorage.setItem("chose","1")}catch(e){}
+  if(first){delete root.dataset.ask;document.querySelector("#first").remove()}
+  wear(b.dataset.age);carry();neurons();dispatchEvent(new Event("resize"));
+  if(first){const m=document.querySelector("#main");m.tabIndex=-1;m.focus({preventScroll:true});
+   // An address such as #calendar still leads to its part of the page
+   const to=location.hash&&document.getElementById(location.hash.slice(1));to?to.scrollIntoView({behavior:"instant"}):location.hash?dispatchEvent(new Event("hashchange")):scrollTo({top:0,behavior:"instant"})}};
+ document.querySelector("#ages")?.addEventListener("click",choose);
+ if(ask){document.body.insertAdjacentHTML("afterbegin",'<main id="first"><div class="who"><img src="marks/plain.svg" alt="" width="72" height="72"><span>Complexity Kids</span></div><h1 id="first-t">How old is the visitor?</h1><div class="pick" role="group" aria-labelledby="first-t">'+Object.keys(LOOKS).map(a=>`<button type="button" data-age="${a}">${a==="adult"?"Adult":a.replace("-","–")}</button>`).join("")+"</div></main>");document.querySelector("#first").addEventListener("click",choose)}});
 }
