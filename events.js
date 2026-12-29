@@ -27,6 +27,6 @@ const EVENTS=[
   time:"Mondays at 4 pm",
   place:"Los Altos Library",
   color:"blue",
-  links:[["Choose your lessons","water.html#lessons"]]
+  links:[["Choose your lessons","series-six-water-lessons#lessons"]]
 },
 ];

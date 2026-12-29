@@ -5,7 +5,8 @@ The website for complexitykids.org. Plain HTML, CSS, and JavaScript, with no bui
 | File | What it is |
 | --- | --- |
 | `index.html` | Home page: moving drawing, About and Calendar |
-| `water.html` | Water course and its six lessons |
+| `series-six-water-lessons.html` | Water course and its six lessons |
+| `water.html` | The earlier address of the water course. It leads to the new one, `/series-six-water-lessons` (GitHub Pages shows a page without its `.html`) |
 | `books.html` | Children's Books Advancing Complexity Thinking: the searchable list, the 17 ideas, and the team |
 | `game-no-look-hoops/` | No-Look Hoops, the typing game, as a page of its own that the site links to. It is a copy of the [game-no-look-hoops](https://github.com/Complexity-Group/game-no-look-hoops) repository, without its tests. Change the game there, then copy it here |
 | `newsletter.html`, `contact.html`, `donate.html` | Pages in the menu |
@@ -24,7 +25,7 @@ The website for complexitykids.org. Plain HTML, CSS, and JavaScript, with no bui
 | `CNAME`, `.nojekyll` | Settings for GitHub Pages: the domain, and serving the files as they are |
 | `events.js` | The adventures in the calendar. Add or change them here |
 | `calendar.js` | Draws the calendar from `events.js` |
-| `signup.js` | Sign-up for the water lessons. The days are in `water.html` |
+| `signup.js` | Sign-up for the water lessons. The days are in `series-six-water-lessons.html` |
 | `art.js` | All the drawings |
 | `hero.js`, `finder.js` | The moving drawing and the book search |
 | `books.js` | A saved copy of the Google Sheet with the books. The page shows it first, then reads the sheet itself, so edit the sheet to change the list |
@@ -36,7 +37,7 @@ The website for complexitykids.org. Plain HTML, CSS, and JavaScript, with no bui
 - Every page suits each age group in its words, not only in its look. Text that differs goes in elements of the class `for`, with the looks that show it: `<span class="for crayon badge">`. The looks are `crayon` (ages 0 to 5), `badge` (6 to 8), `network` (9 to 12), `poster` (13 to 18), and `classic` (adults). Each text needs all five, or a group sees nothing there. Dates, places, and what the privacy page promises have to say the same at every age. In `events.js`, the texts for younger visitors are under `ages`.
 - The copyright line in the footer names the organization that runs the program. Nothing else on this site may name it, and nothing may link to it. Check the text, page titles, descriptions, image descriptions, and links after every change.
 - Each page's head says what the page may load (Content-Security-Policy): files of this site, and Google Analytics. Only `books.html` may also reach Google for its sheet and missing covers. A new outside service, such as a donation button, has to be added there or it will not load.
-- Each page's head has its own title, description, and full address, for search engines and shared links. The lesson dates are also in the head of `water.html`.
+- Each page's head has its own title, description, and full address, for search engines and shared links. The lesson dates are also in the head of `series-six-water-lessons.html`.
 - The header and footer are repeated in every page. Change them in all seven.
 
 ## License
