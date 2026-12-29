@@ -29,9 +29,12 @@ html:not(.asking) #who-box,.asking #who-tab{display:none}
 #who-box{width:auto;padding:12px 14px calc(14px + env(safe-area-inset-bottom));border-width:1.5px 0 0;border-radius:18px 18px 0 0;box-shadow:0 -4px 22px rgba(0,0,0,.15)}#who-q{margin-bottom:10px;padding-right:34px}#who-box [role=group]{grid-template-columns:repeat(5,1fr);gap:6px}#who-box [data-age]{padding:6px 2px;font-size:1.05rem;white-space:nowrap}
 html[data-look=classic]:not(.asking) #who:has(~main #sky){bottom:70px}}
 
-/* What only some looks show */
+/* What only some looks show: the class "for" and the looks it is for. It works on any element, but one that has a flex or grid layout of its own loses it */
 .for{display:none!important}
-[data-look=crayon] .for.crayon,[data-look=badge] .for.badge,[data-look=network] .for.network,[data-look=poster] .for.poster,[data-look=classic] .for.classic{display:inline!important}
+[data-look=crayon] .for.crayon,[data-look=badge] .for.badge,[data-look=network] .for.network,[data-look=poster] .for.poster,[data-look=classic] .for.classic{display:revert!important}
+[data-look] a.btn.for{display:none!important}[data-look=crayon] a.btn.for.crayon,[data-look=badge] a.btn.for.badge,[data-look=network] a.btn.for.network,[data-look=poster] a.btn.for.poster,[data-look=classic] a.btn.for.classic{display:inline-flex!important}
+/* The names of the ideas in the water lessons are for ages 9 and up */
+:is([data-look=crayon],[data-look=badge]) .keys{display:none}
 #web{display:none}[data-look=network] #web{display:block}
 :is([data-look=network],[data-look=poster],[data-look=classic]) :is(.scene,.still){display:none}
 :is([data-look=poster],[data-look=classic]) :is([data-art],.wave,.kid){display:none!important}
