@@ -10,7 +10,7 @@ The website for complexitykids.org. Plain HTML, CSS, and JavaScript, with no bui
 | `newsletter.html`, `contact.html`, `donate.html` | Pages in the menu |
 | `styles.css` | Colors, type, and layout for every page |
 | `art.js` | All the drawings |
-| `hero.js`, `pond.js`, `finder.js`, `menu.js` | The moving drawing, the pond game, the book search, and the phone menu |
+| `hero.js`, `pond.js`, `finder.js` | The moving drawing, the pond game, and the book search |
 | `books.js` | The list of books. It is a saved copy, so update it here when the list changes |
 
 ## Rules
