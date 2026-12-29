@@ -9,6 +9,8 @@ The website for complexitykids.org. Plain HTML, CSS, and JavaScript, with no bui
 | `books.html` | Children's Books Advancing Complexity Thinking: the searchable list, the 17 ideas, and the team |
 | `game-no-look-hoops/` | No-Look Hoops, the typing game, as a page of its own that the site links to. It is a copy of the [game-no-look-hoops](https://github.com/Complexity-Group/game-no-look-hoops) repository, without its tests. Change the game there, then copy it here |
 | `newsletter.html`, `contact.html`, `donate.html` | Pages in the menu |
+| `grown-ups.html` | Privacy, for parents and educators, with a switch to stop counting visits. Linked in every footer |
+| `visits.js` | Counts visits with Google Analytics. Set `ID` to the Measurement ID of this site. The typing game does not load it |
 | `styles.css` | Colors, type, and layout for every page |
 | `looks.css` | The looks for ages 6 to 8, 9 to 12, 13 to 18, and adults. Ages 0 to 5 use `styles.css` alone |
 | `age.js` | The age choice: a tab at the side of every page, or at the bottom on phones. It is open on the first page of a first visit and folded after that. It remembers the choice and sets the look on every page. Until a visitor chooses, the site shows the version for ages 6 to 8. Links that end in `?age=adult` or `?age=9-12` also set it |
@@ -32,9 +34,9 @@ The website for complexitykids.org. Plain HTML, CSS, and JavaScript, with no bui
 ## Rules
 
 - The copyright line in the footer names the organization that runs the program. Nothing else on this site may name it, and nothing may link to it. Check the text, page titles, descriptions, image descriptions, and links after every change.
-- Each page's head says what the page may load (Content-Security-Policy): files of this site only. Only `books.html` may also reach Google, for its sheet and missing covers. A new outside service, such as a donation button, has to be added there or it will not load.
+- Each page's head says what the page may load (Content-Security-Policy): files of this site, and Google Analytics. Only `books.html` may also reach Google for its sheet and missing covers. A new outside service, such as a donation button, has to be added there or it will not load.
 - Each page's head has its own title, description, and full address, for search engines and shared links. The lesson dates are also in the head of `water.html`.
-- The header and footer are repeated in every page. Change them in all six.
+- The header and footer are repeated in every page. Change them in all seven.
 
 ## License
 
