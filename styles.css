@@ -3,7 +3,7 @@
 @font-face{font-family:Title;font-display:swap;src:url(fonts/title.woff2) format("woff2")}
 @font-face{font-family:Andika;font-weight:400;font-display:swap;src:url(fonts/andika.woff2) format("woff2")}
 @font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(fonts/andika-bold.woff2) format("woff2")}
-:root{--top:63px;--paper:#fffdf6;--off:#f3f0e6;--line:#b9b5aa;--mark:url(mark.svg);--page:#eae8e1;--sand:#e2ded4;--ink:#1d1d1b;--soft:#504e48;--yellow:#e7c65a;--sun:#f5c02c;--blue:#4263d6;--green:#2c8c57;--red:#de4431;--hand:Hand,"Segoe Print","Comic Sans MS",cursive;--title:Title,"Segoe Print","Comic Sans MS",cursive;--read:Andika,system-ui,Arial,sans-serif;--edge:max(20px,(100vw - 1361px)/2)}
+:root{--top:63px;--paper:#fffdf6;--off:#f3f0e6;--line:#b9b5aa;--mark:url(mark.svg);--pal:url(mascots/doodler.svg);--page:#eae8e1;--sand:#e2ded4;--ink:#1d1d1b;--soft:#504e48;--yellow:#e7c65a;--sun:#f5c02c;--blue:#4263d6;--green:#2c8c57;--red:#de4431;--hand:Hand,"Segoe Print","Comic Sans MS",cursive;--title:Title,"Segoe Print","Comic Sans MS",cursive;--read:Andika,system-ui,Arial,sans-serif;--edge:max(20px,(100vw - 1361px)/2)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 12px)}
 body{margin:0;color-scheme:light;background:var(--page);color:var(--ink);font:400 17px/1.55 var(--read);overflow-x:clip}
@@ -55,7 +55,7 @@ main>section.sky{position:relative;isolation:isolate;overflow:hidden;height:calc
 .sp.sun{right:6%;top:calc(50% - 24*var(--u));width:calc(24*var(--u))}
 .sp.cloud{left:5%;top:calc(50% - 22*var(--u));width:calc(28*var(--u));animation:drift 14s ease-in-out infinite alternate}.cloud b{inset:0 0 auto}.cloud i{width:11%;top:calc(15*var(--u));left:22%;animation:rain 2.4s linear infinite}.cloud i:nth-child(2){left:46%;animation-delay:-.8s}.cloud i:nth-child(3){left:70%;animation-delay:-1.6s}
 .sp.rise{right:9%;bottom:calc(10*var(--u) + 40px);width:calc(18*var(--u));height:calc(12*var(--u))}.rise i{width:22%;bottom:0;animation:rise 5s linear infinite}.rise i:nth-child(2){left:38%;animation-delay:-1.7s}.rise i:nth-child(3){left:76%;animation-delay:-3.4s}
-.sp.guy{left:50%;bottom:max(7%,calc(9*var(--u)));width:calc(30*var(--u));aspect-ratio:2/3;margin-left:calc(-15*var(--u));cursor:pointer}.guy b{inset:0}.guy i{width:33%;left:-21%;top:36%;transform-origin:92% 92%;animation:hi 1.6s ease-in-out infinite alternate}.guy.hop{animation:hop .7s ease-out}
+.sp.guy{left:50%;bottom:max(7%,calc(9*var(--u)));width:calc(46*var(--u));aspect-ratio:410/380;margin-left:calc(-23*var(--u));cursor:pointer}.guy b{inset:0;transform-origin:50% 100%;animation:hi 1.8s ease-in-out infinite alternate}.guy.hop{animation:hop .7s ease-out}
 .sp.tree1{left:9%;bottom:calc(6% + 11*var(--u));width:calc(15*var(--u))}.sp.tree2{left:calc(9% + 17*var(--u));bottom:calc(6% + 10*var(--u));width:calc(10*var(--u))}
 .sp.house{right:21%;bottom:calc(6% + 11*var(--u));width:calc(17*var(--u))}
 .sp.swim{left:0;bottom:2.5%;width:calc(10*var(--u));animation:swim 26s linear infinite}
@@ -63,7 +63,7 @@ main>section.sky{position:relative;isolation:isolate;overflow:hidden;height:calc
 @media(max-width:900px){.sp.rise{display:none}}
 .still{position:absolute;z-index:4;right:16px;bottom:14px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:22px;background:var(--page);color:var(--ink);font:400 1.2rem/1.2 var(--hand);cursor:pointer}
 .paused *,.away *{animation-play-state:paused!important}
-@keyframes drift{to{transform:translateX(5vw)}}@keyframes rain{0%{transform:translateY(0);opacity:0}12%{opacity:1}75%{opacity:1}100%{transform:translateY(calc(15*var(--u)));opacity:0}}@keyframes rise{0%{transform:none;opacity:0}20%,70%{opacity:1}100%{transform:translateY(calc(-13*var(--u)));opacity:0}}@keyframes hi{from{transform:rotate(-9deg)}to{transform:rotate(16deg)}}@keyframes hop{40%{transform:translateY(-14%)}70%{transform:none}84%{transform:translateY(-4%)}}@keyframes swim{from{transform:translateX(100vw) }to{transform:translateX(-20vw)}}
+@keyframes drift{to{transform:translateX(5vw)}}@keyframes rain{0%{transform:translateY(0);opacity:0}12%{opacity:1}75%{opacity:1}100%{transform:translateY(calc(15*var(--u)));opacity:0}}@keyframes rise{0%{transform:none;opacity:0}20%,70%{opacity:1}100%{transform:translateY(calc(-13*var(--u)));opacity:0}}@keyframes hi{from{transform:rotate(-2.5deg)}to{transform:rotate(3deg)}}@keyframes hop{40%{transform:translateY(-14%)}70%{transform:none}84%{transform:translateY(-4%)}}@keyframes swim{from{transform:translateX(100vw) }to{transform:translateX(-20vw)}}
 
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 64px;align-items:center}.pair.up{align-items:start}
 .pair h2+p,.pair p+p{margin-top:14px}.pair .acts{margin-top:24px}.pair img{display:block;width:100%;height:auto}
@@ -138,3 +138,6 @@ input,select{width:100%;min-height:48px;padding:0 14px;border:1.5px solid var(--
 .words17{columns:2;column-gap:64px;margin:32px 0 0}.words17 div{break-inside:avoid;padding:14px 0;border-top:1px solid #807e77}.words17 dt{color:var(--ink);font-weight:700}.words17 a{display:inline-block;padding:8px 0;font-weight:600}
 @media(max-width:760px){.ask{grid-template-columns:minmax(0,1fr)}.words17{columns:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* The brain mascot. Each look has its own, set by --pal */
+.pal{display:block;background:var(--pal) center bottom/contain no-repeat}.say1>.pal{display:none}
+.hello{position:relative;width:100%;max-width:440px;margin:auto;padding-top:64px}.hello .pal{width:86%;aspect-ratio:1.08;margin-left:14%}.hello span{position:absolute;left:0;top:0;padding:10px 22px 12px;border:3px solid var(--ink);border-radius:14px;background:var(--sun);color:var(--ink);font:400 1.8rem/1.2 var(--hand);rotate:-3deg}
