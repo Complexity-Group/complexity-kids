@@ -27,3 +27,22 @@ The website for complexitykids.org. Plain HTML, CSS, and JavaScript, with no bui
 
 - Nothing on this site may name, or link to, the organization that runs the program. Check the text, page titles, descriptions, image descriptions, and links after every change.
 - The header and footer are repeated in every page. Change them in all six.
+
+## License
+
+Copyright 2026 Complexity Kids
+
+The code, drawings, and text of this website are free software: you can redistribute them and modify them under the terms of the GNU General Public License, version 3, as published by the Free Software Foundation. They come without any warranty. The full text is in [LICENSE](LICENSE).
+
+**The name and the logo are not covered.** The GNU General Public License does not apply to:
+
+- the name "Complexity Kids"
+- the Complexity Kids logo in any version, including the G mark: `mark.svg`, `icon.svg`, and everything in `marks/`
+
+All rights to them are reserved. The license gives no permission to use them, including as trademarks (section 7(e) of the license). If you share a modified version of this website, replace the name and the logo with your own.
+
+Some files belong to others or have terms of their own, and the license does not apply to them either:
+
+- `fonts/`: the SIL Open Font License 1.1 and the notices in [fonts/LICENSES.txt](fonts/LICENSES.txt)
+- `covers/`: book covers, which belong to their publishers and artists
+- `team/`: photos of people, which may not be reused without their permission
