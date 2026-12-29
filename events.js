@@ -14,12 +14,12 @@
 const EVENTS=[
 {
   title:"Water: The Magic Connection Between Us & Our Planet",
-  text:"A six-lesson series for kids. Ages and sign-up are not announced yet.",
+  text:"A six-lesson series for kids. Sign up for one lesson, several, or all six. Ages are not announced yet.",
   label:"Water lesson",
   days:["2027-02-22","2027-03-01","2027-03-08","2027-03-15","2027-03-22","2027-03-29"],
   time:"Mondays at 4 pm",
   place:"Los Altos Library",
   color:"blue",
-  links:[["Register your interest","water.html#ask"],["See the six lessons","water.html"]]
+  links:[["Choose your lessons","water.html#lessons"]]
 },
 ];

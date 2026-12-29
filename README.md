@@ -11,6 +11,7 @@ The website for complexitykids.org. Plain HTML, CSS, and JavaScript, with no bui
 | `styles.css` | Colors, type, and layout for every page |
 | `events.js` | The adventures in the calendar. Add or change them here |
 | `calendar.js` | Draws the calendar from `events.js` |
+| `signup.js` | Sign-up for the water lessons. The days are in `water.html` |
 | `art.js` | All the drawings |
 | `hero.js`, `finder.js` | The moving drawing and the book search |
 | `books.js` | A saved copy of the Google Sheet with the books. The page shows it first, then reads the sheet itself, so edit the sheet to change the list |
