@@ -8,7 +8,7 @@ The website for complexitykids.org. Plain HTML, CSS, and JavaScript, with no bui
 | `series-six-water-lessons.html` | Water course and its six lessons |
 | `water.html` | The earlier address of the water course. It leads to the new one, `/series-six-water-lessons` (GitHub Pages shows a page without its `.html`) |
 | `books.html` | Children's Books Advancing Complexity Thinking: the searchable list, the 17 ideas, and the team |
-| `game-no-look-hoops/` | No-Look Hoops, the typing game, as a page of its own that the site links to. It is a copy of the [game-no-look-hoops](https://github.com/Complexity-Group/game-no-look-hoops) repository, without its tests. Change the game there, then copy it here |
+| `/game-no-look-hoops` | Not a folder here. No-Look Hoops, the typing game, is a page of its own, served from the [game-no-look-hoops](https://github.com/Complexity-Kids/game-no-look-hoops) repository on the same domain |
 | `newsletter.html`, `contact.html`, `donate.html` | Pages in the menu |
 | `grown-ups.html` | Privacy, for parents and educators, with a switch to stop counting visits. Linked in every footer |
 | `visits.js` | Counts visits with Google Analytics. Set `ID` to the Measurement ID of this site. The typing game does not load it |
@@ -55,6 +55,5 @@ All rights to them are reserved. The license gives no permission to use them, in
 Some files belong to others or have terms of their own, and the license does not apply to them either:
 
 - `fonts/`: the SIL Open Font License 1.1 and the notices in [fonts/LICENSES.txt](fonts/LICENSES.txt)
-- `game-no-look-hoops/fonts/`: the SIL Open Font License 1.1, with the notices beside the fonts
 - `covers/`: book covers, which belong to their publishers and artists
 - `team/`: photos of people, which may not be reused without their permission
