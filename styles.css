@@ -99,7 +99,7 @@ main>section.glance{padding-bottom:clamp(32px,4vw,56px)}.glance .tag{margin-bott
 .say{font-size:clamp(1.5rem,3.3vw,2.7rem);line-height:1.22;max-width:27em;font-family:var(--hand)}
 .facts{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px 48px;margin-top:clamp(32px,4vw,64px);padding-top:22px;border-top:1px solid #807e77}
 dl{margin:0}.facts dl div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:16px;padding:5px 0}dt{color:var(--soft)}dd{margin:0}
-.tilt{rotate:-3deg;max-width:9em}
+summary{display:flex;align-items:center;min-height:44px;font:400 1.2rem/1.2 var(--hand);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 32px;margin:40px 0 0;padding:0;list-style:none}.steps [data-art]{width:88px;margin-bottom:16px}.steps p{margin-top:6px}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
 .lessons{list-style:none;margin:40px calc(0px - var(--edge)) calc(0px - clamp(56px,7vw,104px));padding:0}
