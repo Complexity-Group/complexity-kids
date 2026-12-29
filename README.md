@@ -15,6 +15,7 @@ The website for complexitykids.org. Plain HTML, CSS, and JavaScript, with no bui
 | `mascots/` | The brain mascot for each look. Adults have none yet |
 | `web.js` | The network to pull on, at the top of the home page for ages 9 to 12 |
 | `neurons.js`, `neurons-terms.js` | The network of terms at the top of the home page for adults |
+| `CNAME`, `.nojekyll` | Settings for GitHub Pages: the domain, and serving the files as they are |
 | `events.js` | The adventures in the calendar. Add or change them here |
 | `calendar.js` | Draws the calendar from `events.js` |
 | `signup.js` | Sign-up for the water lessons. The days are in `water.html` |
