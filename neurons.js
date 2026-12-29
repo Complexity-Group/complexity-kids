@@ -64,7 +64,7 @@ const busy=N.filter(n=>outs(n).length>(small?0:2));
 
 // ---- State
 const cv=$('net'),cx=cv.getContext('2d');let W=0,H=0,yaw=.5,pitch=-.12,vel=0,paused=still,hover=null,sel=null,grp=null,route=null,lit=null,timers=[],ty=null,tp=null,zoom=1,tz=1,open=0,slow=0,avg=16,pulses=[],T=0,age=still?1e3:0,active=!small,held=0,sx=0,sy=0,head=0,last=0,raf=0,next=.4;
-function size(){if(!cv.clientWidth)return;if(!cv.clientWidth)return;W=cv.clientWidth;H=cv.clientHeight;const d=Math.min(2,devicePixelRatio||1,Math.max(1,Math.sqrt([3.6e6,2.2e6,0][slow]/(W*H||1))));cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);kick()}
+function size(){if(!cv.clientWidth)return;W=cv.clientWidth;H=cv.clientHeight;const d=Math.min(2,devicePixelRatio||1,Math.max(1,Math.sqrt([3.6e6,2.2e6,0][slow]/(W*H||1))));cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);kick()}
 
 // ---- Signals travel along an axon from the first term to the second. A neuron that receives a signal fires at once:
 // it sends signals to several others, down all of its axons and, if it has fewer than two, back along other connections. It then rests for a while, as real neurons do, so that activity moves on instead of piling up.
