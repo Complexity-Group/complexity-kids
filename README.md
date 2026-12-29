@@ -4,13 +4,13 @@ The website for complexitykids.org. Plain HTML, CSS, and JavaScript, with no bui
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Home page: moving drawing, About, programs, pond game, Calendar |
+| `index.html` | Home page: moving drawing, About and Calendar |
 | `water.html` | Water course and its six lessons |
 | `books.html` | Search for the children's books, and the 17 ideas |
 | `newsletter.html`, `contact.html`, `donate.html` | Pages in the menu |
 | `styles.css` | Colors, type, and layout for every page |
 | `art.js` | All the drawings |
-| `hero.js`, `pond.js`, `finder.js` | The moving drawing, the pond game, and the book search |
+| `hero.js`, `finder.js` | The moving drawing and the book search |
 | `books.js` | The list of books. It is a saved copy, so update it here when the list changes |
 
 ## Rules

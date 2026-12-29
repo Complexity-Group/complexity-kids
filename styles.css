@@ -66,23 +66,6 @@ main>section.sky{position:relative;isolation:isolate;overflow:hidden;height:calc
 @keyframes drift{to{transform:translateX(5vw)}}@keyframes rain{0%{transform:translateY(0);opacity:0}12%{opacity:1}75%{opacity:1}100%{transform:translateY(calc(15*var(--u)));opacity:0}}@keyframes rise{0%{transform:none;opacity:0}20%,70%{opacity:1}100%{transform:translateY(calc(-13*var(--u)));opacity:0}}@keyframes hi{from{transform:rotate(-9deg)}to{transform:rotate(16deg)}}@keyframes hop{40%{transform:translateY(-14%)}70%{transform:none}84%{transform:translateY(-4%)}}@keyframes swim{from{transform:translateX(100vw) }to{transform:translateX(-20vw)}}
 .event{margin-top:32px}.event h3{font-size:clamp(1.5rem,2.4vw,2rem)}.event h3+p{margin:12px 0 24px}
 
-/* The pond */
-.play{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0 36px}.play>header{grid-column:1/-1;margin-bottom:24px}.play header p{margin-top:12px}
-.scene{position:relative;isolation:isolate;height:clamp(430px,48vw,620px)}
-.back{position:absolute;inset:44% 0 0}.back svg{width:100%;height:100%}
-.zone{position:absolute;padding:0;border:0;background:none;color:inherit;cursor:pointer;transition:opacity .3s}
-.zone .s{position:absolute;transition:opacity .6s,scale .6s}.zone .s.off{opacity:0;scale:.2}
-.zone svg{display:block;width:100%;height:auto;overflow:visible}
-.zone em{position:absolute;z-index:3;left:50%;bottom:0;translate:-50% 50%;padding:2px 12px;border:1.5px solid var(--ink);border-radius:15px;background:var(--page);font:400 1.15rem/1.25 var(--hand);white-space:nowrap}
-.zone:hover em,.zone[aria-pressed=true] em{background:var(--yellow)}.zone.dim{opacity:.32}
-#sun{left:0;top:0;width:21%;aspect-ratio:1}#sun.dark svg{filter:grayscale(1)}
-#bugs{left:27%;top:3%;width:36%;height:26%}#frogs{left:4%;top:34%;width:54%;height:19%}
-#heron{left:66%;top:5%;width:30%;height:63%}#fish{left:3%;top:59%;width:54%;height:20%}#plants{left:3%;top:79%;width:92%;height:16%}#plants .s{bottom:4%}
-#lines{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;fill:none;stroke-linecap:round}
-.panel{border-left:2px dotted #807e77;padding:8px 0 8px 32px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;min-height:330px}
-.panel .hand{font-size:1.7rem}.panel small{font-size:.9rem;color:var(--soft);margin-top:auto}
-@media(max-width:860px){.play{grid-template-columns:minmax(0,1fr)}.scene{height:min(112vw,600px);margin:0 -8px}.panel{border-left:0;border-top:2px dotted #807e77;padding:20px 0 0;margin-top:26px;min-height:300px}.zone em{font-size:1rem;padding:1px 9px}}
-
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 64px;align-items:center}.pair.up{align-items:start}
 .pair h2+p,.pair p+p{margin-top:14px}.pair .acts{margin-top:24px}.pair img{display:block;width:100%;height:auto}
 .pair [data-art]{max-width:420px;width:100%;margin:auto}
@@ -92,7 +75,7 @@ main>section.sky{position:relative;isolation:isolate;overflow:hidden;height:calc
 .jump{margin:22px 0 36px!important}.jump .chip{min-height:44px}
 .lead{font-size:1.2rem;margin-top:18px}
 .event{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:24px 48px;border-top:1px solid #807e77;padding-top:28px}.event .when{font:400 2rem/1.1 var(--hand)}.event .when span{display:block;font-size:1.3rem;margin-top:4px}.event h2+p{margin:12px 0 24px}
-.progs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 44px;margin:0;padding:48px 0 0;list-style:none}.progs li{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.progs [data-art]{height:200px;width:100%}.progs [data-art] svg{height:100%}.progs .btn{margin-top:auto}
+.progs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 44px;margin:0;padding:48px 0 0;list-style:none}.progs li{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.progs [data-art]{height:200px;width:100%}.progs [data-art] svg{height:100%}.progs .btn{margin-top:auto}
 @media(max-width:860px){.progs,.event{grid-template-columns:minmax(0,1fr)}}
 /* Water course */
 .say{font-size:clamp(1.5rem,3.3vw,2.7rem);line-height:1.22;max-width:27em;font-family:var(--hand)}
@@ -134,4 +117,4 @@ input,select{width:100%;min-height:48px;padding:0 14px;border:1.5px solid var(--
 .ask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 64px;margin:36px 0 0;padding:0;list-style:none}.ask b{display:block;font:400 1.6rem/1.15 var(--hand);margin-bottom:8px}
 .words17{columns:2;column-gap:64px;margin:32px 0 0}.words17 div{break-inside:avoid;padding:14px 0;border-top:1px solid #807e77}.words17 dt{color:var(--ink);font-weight:700}.words17 a{display:inline-block;padding:8px 0;font-weight:600}
 @media(max-width:760px){.ask{grid-template-columns:minmax(0,1fr)}.words17{columns:1}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.zone,.zone .s{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
