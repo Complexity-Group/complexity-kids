@@ -13,13 +13,15 @@
 @font-face{font-family:Manrope;font-weight:400 700;font-display:swap;src:url(fonts/manrope.woff2) format("woff2")}
 
 /* The age choice: a tab at the side of every page, or at the bottom on phones */
-#who{position:fixed;z-index:19;right:0;top:50%;translate:0 -50%;font-family:var(--hand)}
+#who{position:fixed;z-index:19;right:0;top:55%;translate:0 -50%;font-family:var(--hand)}
 .ages button{min-height:46px;padding:6px 10px;border:1.5px solid var(--ink);border-radius:23px;background:var(--page);color:var(--ink);font:400 1.25rem/1.2 var(--hand);cursor:pointer}.ages button:hover{background:#fff}.ages button[aria-pressed=true]{background:var(--yellow)}
 #who-box{position:relative;width:200px;padding:18px 16px;background:var(--page);border:1.5px solid var(--ink);border-right:0;border-radius:18px 0 0 18px;box-shadow:-6px 6px 22px rgba(0,0,0,.13)}#who-q{margin:0 0 14px;padding-right:18px;font-size:1.12rem;line-height:1.25;text-wrap:balance}
 #who-box [role=group]{display:grid;gap:8px}#who #who-shut{position:absolute;top:4px;right:4px;width:44px;min-height:44px;padding:0;border:0;background:none;color:inherit;font:400 1.7rem/1 var(--read)}
 #who #who-tab{min-height:0;padding:18px 11px;border-right:0;border-radius:14px 0 0 14px;background:#fff;color:var(--ink);writing-mode:vertical-rl;white-space:nowrap;box-shadow:-3px 3px 12px rgba(0,0,0,.13)}
 #who #who-tab:hover{background:var(--ink);color:#fff}
 html:not(.asking) #who-box,.asking #who-tab{display:none}
+/* The sun makes room for the open tab */
+@media(min-width:761px){.sp.sun{transition:translate .3s}.asking .sp.sun{translate:-152px 26px}}
 @media print{#who{display:none}}
 @media(min-width:1000px){.asking[data-look=network] #web{right:200px}.asking[data-look=network] .say1{padding-right:220px}}@media(min-width:1000px) and (max-width:1500px){.asking[data-look=network] .say1 p{max-width:24ch}}
 @media(max-width:760px){#who{top:auto;bottom:calc(12px + env(safe-area-inset-bottom));left:12px;right:auto;translate:none}.asking #who{left:0;right:0;bottom:0}

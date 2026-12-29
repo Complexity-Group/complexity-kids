@@ -1,5 +1,5 @@
 // The visitor's age group decides which look the site has. It loads in the head, so that a page never shows the wrong look first.
-// Until a visitor chooses, the site shows the version for ages 9 to 12. The choice is in a tab at the side of every page, or at the bottom on phones: open on the first page of a first visit, then folded.
+// Until a visitor chooses, the site shows the version for ages 6 to 8. The choice is in a tab at the side of every page, or at the bottom on phones: open on the first page of a first visit, then folded.
 // The choice is kept in the visitor's own browser. A link that ends in ?age=adult or ?age=9-12 also sets it.
 const LOOKS={__proto__:null,"0-5":"crayon","6-8":"badge","9-12":"network","13-18":"poster",adult:"classic"};
 {
@@ -11,7 +11,7 @@ age=localStorage.getItem("age-group")}catch(e){keeps=false;age=asked}
 let first=!LOOKS[age];
 try{if(localStorage.getItem("seen"))first=false;localStorage.setItem("seen","1")}catch(e){}
 const name=a=>a==="adult"?"Adult":a.replace("-","–");
-const wear=a=>{age=LOOKS[a]?a:null;const now=age||"9-12";root.dataset.look=LOOKS[now];for(const b of document.querySelectorAll("[data-age]"))b.setAttribute("aria-pressed",b.dataset.age===now);const t=document.querySelector("#who-tab");if(t)t.textContent=now==="adult"?"Adult":"Ages "+name(now)};
+const wear=a=>{age=LOOKS[a]?a:null;const now=age||"6-8";root.dataset.look=LOOKS[now];for(const b of document.querySelectorAll("[data-age]"))b.setAttribute("aria-pressed",b.dataset.age===now);const t=document.querySelector("#who-tab");if(t)t.textContent=now==="adult"?"Adult":"Ages "+name(now)};
 wear(age);
 // Where a browser keeps nothing, the links carry the choice along
 const carry=()=>{if(!keeps&&age)for(const a of document.querySelectorAll('a[href*=".html"]')){const u=new URL(a.getAttribute("href"),location.href);if(u.origin===location.origin){u.searchParams.set("age",age);a.href=u.href}}};
