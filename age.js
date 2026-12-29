@@ -1,7 +1,8 @@
 // The visitor's age group, chosen on the home page, decides which look the site has. It loads in the head, so that a page never shows the wrong look first.
 // Visitors who arrive from anywhere else see a plain page that asks for the age group first. Links that end in ?age= skip it.
+// The question lies over the page instead of replacing it, so that search engines can still read the page.
 // The choice is kept in the visitor's own browser. A link such as index.html?age=9-12 also sets it.
-const LOOKS={"0-5":"crayon","6-8":"badge","9-12":"network","13-18":"poster",adult:"classic"};
+const LOOKS={__proto__:null,"0-5":"crayon","6-8":"badge","9-12":"network","13-18":"poster",adult:"classic"};
 {
 const root=document.documentElement,group=a=>a==="0-2"||a==="3-5"?"0-5":a,asked=group(new URLSearchParams(location.search).get("age"));let age=null,keeps=true; // 0-2 and 3-5 were separate at first
 try{if(LOOKS[asked]){localStorage.setItem("age",asked);
@@ -31,11 +32,11 @@ document.addEventListener("DOMContentLoaded",()=>{wear(age);carry();neurons();fo
   if(keeps){localStorage.setItem("age",b.dataset.age);url.searchParams.delete("age")}else url.searchParams.set("age",b.dataset.age);
   try{history.replaceState(null,"",url.href)}catch(e){}
   try{sessionStorage.setItem("chose","1")}catch(e){}
-  if(first){delete root.dataset.ask;document.querySelector("#first").remove()}
+  if(first){delete root.dataset.ask;document.querySelector("#first").remove();for(const e of document.body.children)e.inert=false}
   wear(b.dataset.age);carry();neurons();dispatchEvent(new Event("resize"));
   if(first){const m=document.querySelector("#main");m.tabIndex=-1;m.focus({preventScroll:true});
    // An address such as #calendar still leads to its part of the page
    const to=location.hash&&document.getElementById(location.hash.slice(1));to?to.scrollIntoView({behavior:"instant"}):location.hash?dispatchEvent(new Event("hashchange")):scrollTo({top:0,behavior:"instant"})}};
  document.querySelector("#ages")?.addEventListener("click",choose);
- if(ask){document.body.insertAdjacentHTML("afterbegin",'<main id="first"><div class="who"><img src="marks/plain.svg" alt="" width="72" height="72"><span>Complexity Kids</span></div><h1 id="first-t">For age-tailored viewing, how old is the visitor?</h1><div class="pick" role="group" aria-labelledby="first-t">'+Object.keys(LOOKS).map(a=>`<button type="button" data-age="${a}">${a==="adult"?"Adult":a.replace("-","–")}</button>`).join("")+"</div></main>");document.querySelector("#first").addEventListener("click",choose)}});
+ if(ask){document.body.insertAdjacentHTML("afterbegin",'<div id="first" role="dialog" aria-modal="true" aria-labelledby="first-t" tabindex="-1" data-nosnippet><div class="who"><img src="marks/plain.svg" alt="" width="72" height="72"><span>Complexity Kids</span></div><p class="q" id="first-t">For age-tailored viewing, how old is the visitor?</p><div class="pick" role="group" aria-labelledby="first-t">'+Object.keys(LOOKS).map(a=>`<button type="button" data-age="${a}">${a==="adult"?"Adult":a.replace("-","–")}</button>`).join("")+"</div></div>");const f=document.querySelector("#first");f.addEventListener("click",choose);f.focus({preventScroll:true});for(const e of document.body.children)if(e!==f)e.inert=true}});
 }

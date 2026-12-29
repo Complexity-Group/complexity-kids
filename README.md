@@ -16,6 +16,9 @@ The website for complexitykids.org. Plain HTML, CSS, and JavaScript, with no bui
 | `mascots/` | The brain mascot for each look. Adults have none yet |
 | `web.js` | The network to pull on, at the top of the home page for ages 9 to 12 |
 | `neurons.js`, `neurons-terms.js` | The network of terms at the top of the home page for adults |
+| `sitemap.xml`, `robots.txt` | For search engines: the list of pages, and leave to read them all. Add a line to the sitemap for each new page |
+| `404.html` | Shown at an address that does not exist |
+| `share.jpg`, `logo.png`, `icon.png` | The picture shown when someone shares a link, the logo for search engines and phones, and the small tab icon |
 | `CNAME`, `.nojekyll` | Settings for GitHub Pages: the domain, and serving the files as they are |
 | `events.js` | The adventures in the calendar. Add or change them here |
 | `calendar.js` | Draws the calendar from `events.js` |
@@ -29,6 +32,8 @@ The website for complexitykids.org. Plain HTML, CSS, and JavaScript, with no bui
 ## Rules
 
 - The copyright line in the footer names the organization that runs the program. Nothing else on this site may name it, and nothing may link to it. Check the text, page titles, descriptions, image descriptions, and links after every change.
+- Each page's head says what the page may load (Content-Security-Policy): files of this site only. Only `books.html` may also reach Google, for its sheet and missing covers. A new outside service, such as a donation button, has to be added there or it will not load.
+- Each page's head has its own title, description, and full address, for search engines and shared links. The lesson dates are also in the head of `water.html`.
 - The header and footer are repeated in every page. Change them in all six.
 
 ## License
@@ -40,7 +45,7 @@ The code, drawings, and text of this website are free software: you can redistri
 **The name and the logo are not covered.** The GNU General Public License does not apply to:
 
 - the name "Complexity Kids"
-- the Complexity Kids logo in any version, including the G mark: `mark.svg`, `icon.svg`, and everything in `marks/`
+- the Complexity Kids logo in any version, including the G mark: `mark.svg`, `icon.svg`, `icon.png`, `logo.png`, the logo in `share.jpg`, and everything in `marks/`
 
 All rights to them are reserved. The license gives no permission to use them, including as trademarks (section 7(e) of the license). If you share a modified version of this website, replace the name and the logo with your own.
 
