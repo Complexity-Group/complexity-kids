@@ -1,4 +1,6 @@
-// The list of books, its search and filters, and the ideas on the books page
+// The list of books, its search and filters, and the ideas on the books page, for every age group but adults.
+// adult-books.js draws the adult version, with the helpers in TOOLS. The event "books" says that the sheet was read.
+const TOOLS={live:false};
 {
 const SHEET="https://docs.google.com/spreadsheets/d/e/2PACX-1vQa4jwN85ZFxUo312YKLjdP7ijcNw96pUTxkiCgNWlrZhAClo6oV7aq5v3XoD4BwH9kJELtM1lslrh5/pub?gid=1676386569&single=true&output=csv";
 const FIRST=10,COL=["#4263d6","#f5c02c","#de4431","#2c8c57"];
@@ -20,6 +22,7 @@ const cover=b=>{if(!b.cover)return drawn(b);
  // A cover that is not saved in covers/ yet comes from the sheet's Google Drive link
  const from=[`covers/${b.cover}.jpg`,`https://drive.google.com/thumbnail?id=${b.cover}&sz=w300`];
  i.addEventListener("error",()=>{from.length?i.src=from.shift():i.replaceWith(drawn(b))});i.src=from.shift();return i};
+Object.assign(TOOLS,{el,plain,slug,people,decade,span,cover});
 const card=b=>{const li=el("li",null,"book"),t=el("div"),d=el("dl");
  t.append(el("h3",b.title),el("p",b.by,"by"),el("p",[b.publisher,b.year].filter(Boolean).join(", "),"pub"),el("p",b.about,"about"));
  for(const[k,v]of[["Ages",span(b.ages)],["Ideas",b.ideas.join(", ")],["Format",[...b.format,...b.genre].join(", ")]])if(v){const r=el("div");r.append(el("dt",k),el("dd",v));d.append(r)}
@@ -61,5 +64,5 @@ addEventListener("hashchange",read);fill();read();
 
 (async()=>{try{const r=await fetch(SHEET,{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(8000)});if(!r.ok)return;
  const now=parse(await r.text()),key=l=>JSON.stringify(l.map(b=>Object.values(b)).sort());
- if(now.length&&key(now)!==key(BOOKS)){BOOKS=now;fill()}}catch(e){}})(); // Without the sheet, the saved list stays
+ if(!now.length)return;if(key(now)!==key(BOOKS)){BOOKS=now;fill()}TOOLS.live=true;dispatchEvent(new Event("books"))}catch(e){}})(); // Without the sheet, the saved list stays
 }
