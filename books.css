@@ -1,4 +1,8 @@
-/* The adult version of the books page. Everything is inside #adult, so nothing here reaches the other age groups' versions. */
+/* The books page. First what the versions for children and teens leave out, then the adult version, which is all inside #adult. */
+:is([data-look=crayon],[data-look=badge]) :is(.f-genre,.f-author,.f-year,.f-years,.f-cite),[data-look=crayon] .f-format{display:none}
+[data-look=crayon] .find{grid-template-columns:repeat(2,minmax(0,1fr))}
+.why{margin-top:10px}.why .pub{margin-top:4px}.why .about{margin-top:8px}
+.spot{margin-top:12px}.mid{max-width:none}
 [data-look=classic] .young,html:not([data-look=classic]) #adult{display:none!important}
 #adult{--ink3:#6b675d;--mint:#bee2c8;--fade:linear-gradient(90deg,transparent,var(--rule) 11%,var(--rule) 89%,transparent);font:400 17px/1.5 var(--serif)}
 #adult p{margin:0 0 14px;max-width:64ch}
