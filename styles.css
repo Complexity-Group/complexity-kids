@@ -113,18 +113,19 @@ dl{margin:0}.facts dl div{display:grid;grid-template-columns:6.5em minmax(0,1fr)
 .brief{columns:2;column-gap:64px;margin:28px 0 0;padding:0;list-style:none}.brief li{break-inside:avoid;padding:8px 0}
 @media(max-width:620px){.brief{columns:1}}
 
-/* Books */
-.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 28px;margin:32px 0 0;padding:0;list-style:none}
-.cover{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:6/7;padding:18px 16px 16px 30px;border:2.5px solid var(--ink);border-radius:3px 7px 5px 4px}
-.cover::before{content:"";position:absolute;z-index:-1;inset:5px -8px -8px 5px;background:var(--c);border-radius:3px}.cover::after{content:"";position:absolute;left:13px;top:0;bottom:0;border-left:2px solid var(--ink)}
-.cover b{font:400 clamp(1.6rem,2.7vw,2.4rem)/1.05 var(--title);overflow-wrap:break-word}.cover b.long{font-size:1.55rem}.cover span{font-size:.88rem;line-height:1.35;font-weight:600}
-.book>p{margin-top:18px;font-size:.95rem;line-height:1.5}.book details{font-size:.95rem;line-height:1.55}
-summary{display:flex;align-items:center;min-height:44px;font:400 1.2rem/1.2 var(--hand);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
-@media(max-width:900px){.row{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:620px){.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}.cover{padding:12px 8px 10px 22px}.cover::after{left:9px}.cover b.long{font-size:1.15rem}.cover span{font-size:.82rem}}
-.find{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;margin:32px 0 20px}.find label,.find .lab{display:block;font:400 1.25rem/1.2 var(--hand);margin-bottom:6px}.find .all{grid-column:1/-1}
+/* Books: quieter than the rest, for older readers and grown-ups too */
+.shelf h1{font-size:clamp(2.3rem,4.4vw,3.6rem);max-width:22em}
+.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin:8px 0 0;padding:0;list-style:none}
+.book{display:grid;grid-template-columns:132px minmax(0,1fr);gap:24px;align-items:start;padding:28px 0;border-top:1px solid #807e77}
+.book h3{font-size:1.5rem}.by{margin-top:4px;font-weight:700}.pub{color:var(--soft)}.about{margin-top:12px}.book dl{margin-top:14px;font-size:.95rem}.book dl div{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;padding:2px 0}
+.real{display:block;width:100%;height:auto;max-height:200px;object-fit:contain;object-position:top;background:none}
+.cover{overflow:hidden;display:flex;aspect-ratio:3/4;padding:12px 10px;border:1.5px solid var(--ink);border-left-width:7px;border-radius:2px 5px 5px 2px;background:color-mix(in srgb,var(--c) 45%,var(--page))}.cover b{font:400 1.2rem/1.12 var(--hand);overflow-wrap:break-word}.cover b.long{font-size:1rem}
+@media(max-width:1000px){.books{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.book{grid-template-columns:92px minmax(0,1fr);gap:16px}.cover{padding:8px 6px}.cover b{font-size:1rem}.cover b.long{font-size:.8rem}}
+.team{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}.team li{display:flex;align-items:center;gap:16px}.team img{width:72px;height:72px;border:1.5px solid var(--ink);border-radius:50%;object-fit:cover}.team b{display:block;font:400 1.35rem/1.2 var(--hand)}
+.find{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px;margin:32px 0 20px}.find label,.find .lab{display:block;font:400 1.25rem/1.2 var(--hand);margin-bottom:6px}.find .all{grid-column:1/-1}
 input,select{width:100%;min-height:48px;padding:0 14px;border:1.5px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);font:500 1rem var(--read)}
 .chip{min-height:46px;padding:0 18px;border:1.5px solid var(--ink);border-radius:23px;background:none;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;font:400 1.2rem/1.2 var(--hand);text-decoration:none}.chip:hover{background:#fff}.chip[aria-pressed=true]{background:var(--yellow)}
-@media(max-width:620px){.find{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.find{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}}
 .count{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;min-height:48px;font-weight:700}.mid{margin-top:40px;text-align:center}
 
 /* For grown-ups */
