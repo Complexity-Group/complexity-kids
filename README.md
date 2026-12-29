@@ -6,7 +6,7 @@ The website for complexitykids.org. Plain HTML, CSS, and JavaScript, with no bui
 | --- | --- |
 | `index.html` | Home page: moving drawing, About and Calendar |
 | `water.html` | Water course and its six lessons |
-| `books.html` | Children's Books Advancing Complexity Thinking: the searchable list, the 17 ideas, and the team |
+| `books.html` | Children's Books Advancing Complexity Thinking: the searchable list, the 17 ideas, six questions, and the team |
 | `newsletter.html`, `contact.html`, `donate.html` | Pages in the menu |
 | `styles.css` | Colors, type, and layout for every page |
 | `events.js` | The adventures in the calendar. Add or change them here |
