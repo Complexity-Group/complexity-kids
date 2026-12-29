@@ -3,7 +3,10 @@
 const LOOKS={"0-5":"crayon","6-8":"badge","9-12":"network","13-18":"poster",adult:"classic"};
 {
 const root=document.documentElement,group=a=>a==="0-2"||a==="3-5"?"0-5":a,asked=group(new URLSearchParams(location.search).get("age"));let age=null,keeps=true; // 0-2 and 3-5 were separate at first
-try{if(LOOKS[asked])localStorage.setItem("age",asked);age=group(localStorage.getItem("age"))}catch(e){keeps=false;age=asked}
+try{if(LOOKS[asked]){localStorage.setItem("age",asked);
+ // The address drops it once it is kept, so that going back to the page does not undo a later choice
+ const u=new URL(location.href);u.searchParams.delete("age");try{history.replaceState(null,"",u.href)}catch(e){}}
+age=group(localStorage.getItem("age"))}catch(e){keeps=false;age=asked}
 const wear=a=>{age=LOOKS[a]?a:null;root.dataset.look=LOOKS[age]||"crayon";for(const b of document.querySelectorAll("[data-age]"))b.setAttribute("aria-pressed",b.dataset.age===age)};
 wear(age);
 // Where a browser keeps nothing, the links carry the choice along
