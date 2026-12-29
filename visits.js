@@ -3,7 +3,7 @@
 // Never counted: the typing game, visitors in Europe, browsers that ask not to be tracked across sites
 // (Global Privacy Control), and anyone who turned counting off on the page For grown-ups.
 {
-const ID="",HOST="complexitykids.org",KEY="visits-off";
+const ID="G-5L855VW52Y",HOST="complexitykids.org",KEY="visits-off";
 let zone="",off=false;
 try{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
 try{off=localStorage.getItem(KEY)==="1"}catch(e){}
