@@ -1,3 +1,12 @@
+Also under the SIL Open Font License 1.1 (full text below):
+- londrina-solid: Copyright 2011 The Londrina Solid Authors (https://github.com/marcelommp/Londrina-Typeface), with Reserved Font Name "Londrina Solid”
+- lilita-one: Copyright (c) 2011 Juan Montoreano (juan@remolacha.biz),
+- archivo-black: Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack)
+- nunito: Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
+- archivo: Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+- newsreader: Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
+- manrope: Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+
 Schoolbell (hand.woff2)
 
                                  Apache License
