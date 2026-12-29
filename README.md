@@ -27,11 +27,12 @@ The website for complexitykids.org. Plain HTML, CSS, and JavaScript, with no bui
 ## Rules
 
 - Nothing on this site may name, or link to, the organization that runs the program. Check the text, page titles, descriptions, image descriptions, and links after every change.
+- `README.md` and `LICENSE` are for the repository only. The copyright line below names that organization, so leave both files out when putting the site online.
 - The header and footer are repeated in every page. Change them in all six.
 
 ## License
 
-Copyright 2026 Complexity Kids
+© 2026 Complexity Group
 
 The code, drawings, and text of this website are free software: you can redistribute them and modify them under the terms of the GNU General Public License, version 3, as published by the Free Software Foundation. They come without any warranty. The full text is in [LICENSE](LICENSE).
 
