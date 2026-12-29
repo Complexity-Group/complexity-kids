@@ -14,9 +14,9 @@
 const EVENTS=[
 {
   title:"Water: The Magic Connection Between Us & Our Planet",
-  text:"A six-lesson series for kids. There is no lesson on February 15, when the library is closed. Ages and sign-up are not announced yet.",
+  text:"A six-lesson series for kids. Ages and sign-up are not announced yet.",
   label:"Water lesson",
-  days:["2027-02-08","2027-02-22","2027-03-01","2027-03-08","2027-03-15","2027-03-22"],
+  days:["2027-02-22","2027-03-01","2027-03-08","2027-03-15","2027-03-22","2027-03-29"],
   time:"Mondays at 4 pm",
   place:"Los Altos Library",
   color:"blue",
