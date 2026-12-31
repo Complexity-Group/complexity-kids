@@ -23,7 +23,7 @@ The website for complexitykids.org. Plain HTML, CSS, and JavaScript, with no bui
 | `neurons.js`, `neurons-terms.js` | The network of terms at the top of the home page for adults |
 | `sitemap.xml`, `robots.txt` | For search engines: the list of pages, and leave to read them all. Add a line to the sitemap for each new page |
 | `404.html` | Shown at an address that does not exist |
-| `share.jpg`, `logo.png`, `icon.png` | The picture shown when someone shares a link, the logo for search engines and phones, and the small tab icon |
+| `share.jpg`, `logo.png`, `icon.svg`, `icon.png` | The picture shown when someone shares a link, the logo for search engines and phones, and the small tab icon. After changing the tab icon, raise the `?v=` number in every page, so that browsers load the new one |
 | `CNAME`, `.nojekyll` | Settings for GitHub Pages: the domain, and serving the files as they are |
 | `events.js` | The adventures in the calendar. Add or change them here |
 | `calendar.js` | Draws the calendar from `events.js` |
