@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded",()=>{wear(age);carry();neurons();fo
  // The tab with the age groups
  document.querySelector(".top").insertAdjacentHTML("afterend",'<aside id="who" class="ages" aria-label="Age group" data-nosnippet><button type="button" id="who-tab" aria-controls="who-box"></button><div id="who-box"><button type="button" id="who-shut" aria-label="Fold away">×</button><p id="who-q">For age-tailored viewing, how old is the visitor?</p><div role="group" aria-labelledby="who-q">'+Object.keys(LOOKS).map(a=>`<button type="button" data-age="${a}">${name(a)}</button>`).join("")+"</div></div></aside>");
  const who=document.querySelector("#who"),tab=who.querySelector("#who-tab");
- const open=(on,focus)=>{root.classList.toggle("asking",on);tab.setAttribute("aria-expanded",on);if(focus)(on?who.querySelector("[aria-pressed=true]"):tab).focus({preventScroll:true})};
+ const open=(on,focus)=>{root.classList.toggle("asking",on);tab.setAttribute("aria-expanded",on);if(focus)(on?who.querySelector("[aria-pressed=true]"):tab).focus({preventScroll:true});dispatchEvent(new Event("resize"))};
  wear(age);open(first);
  tab.addEventListener("click",()=>open(true,true));who.querySelector("#who-shut").addEventListener("click",()=>open(false,true));
  who.addEventListener("keydown",e=>{if(e.key==="Escape")open(false,true)});
@@ -34,5 +34,5 @@ document.addEventListener("DOMContentLoaded",()=>{wear(age);carry();neurons();fo
   const url=new URL(location.href);
   if(keeps){localStorage.setItem("age-group",b.dataset.age);url.searchParams.delete("age")}else url.searchParams.set("age",b.dataset.age);
   try{history.replaceState(null,"",url.href)}catch(e){}
-  wear(b.dataset.age);carry();neurons();open(false,true);dispatchEvent(new Event("resize"))})});
+  wear(b.dataset.age);carry();neurons();open(false,true)})});
 }
