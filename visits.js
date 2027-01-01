@@ -1,3 +1,6 @@
+// The book list is at /books: take .html out of the address bar for visitors who arrive by an old link
+if(location.pathname.endsWith("/books.html"))history.replaceState(null,"",location.pathname.slice(0,-5)+location.search+location.hash);
+
 // Counts visits with Google Analytics, with limits that suit a site for children.
 // ID is the Measurement ID of this site's own data stream. While it is empty, nothing is loaded or stored.
 // Never counted: the typing game, visitors in Europe, browsers that ask not to be tracked across sites
