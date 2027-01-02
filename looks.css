@@ -24,9 +24,15 @@
 #who #who-shut{position:absolute;top:6px;right:8px;width:44px;min-height:44px;padding:0;border:0;background:none;color:inherit;font:400 1.7rem/1 var(--read)}
 #who #who-tab{position:relative;z-index:1;display:block;min-height:44px;padding:6px 16px;border:0;border-radius:calc(var(--br) - var(--bw));background:none;color:var(--ink);white-space:nowrap}#who #who-tab:hover{background:none;text-decoration:underline;text-underline-offset:4px}
 html:not(.asking) #who-box,.asking #who #who-tab{display:none}
-[data-look=badge] #who{--bw:4px;--br:30px}[data-look=network] #who{--bw:3px;--br:34px}[data-look=poster] #who{--bw:4px;--br:30px}[data-look=classic] #who{--bw:1px;--br:26px;--pal:var(--mark)}
+[data-look=badge] #who{--bw:4px;--br:30px}[data-look=network] #who{--bw:3px;--br:34px}[data-look=poster] #who{--bw:4px;--br:30px}[data-look=classic] #who{--bw:1px;--br:26px;--pal:url(mascots/neuron.svg)}
 @media(min-width:761px){[data-look=classic] #who #who-box{width:270px;padding:14px 16px 16px}}
-html[data-look=classic] #who>.pal{width:44px;height:44px;border-radius:50%;background-color:var(--page)}
+/* The neuron for adults. The glow sets it apart from the network behind it */
+html[data-look=classic] #who>.pal{width:66px;height:80px;background:var(--pal) center/contain no-repeat,radial-gradient(closest-side,var(--page) 55%,transparent)}html.asking[data-look=classic] #who>.pal{width:136px;height:156px;margin-right:0}
+@media(max-width:760px){html[data-look=classic] #who>.pal{width:54px;height:66px}html.asking[data-look=classic] #who>.pal{width:94px;height:108px}}
+@media(max-width:760px) and (max-height:700px){html.asking[data-look=classic] #who>.pal{width:62px;height:72px}}
+/* On short screens it stands beside its open balloon, and on tablets above the controls of the network */
+@media(min-width:761px) and (max-height:760px){html.asking[data-look=classic] #who{--turn:-90deg;--tx:100%;--ty:50%;--long:30px;flex-direction:row;align-items:center;gap:22px}html.asking[data-look=classic] #who>.pal{width:100px;height:116px}}
+@media(min-width:761px) and (max-width:1060px){html[data-look=classic] #who:has(~main #sky){bottom:74px}}
 /* Folded, the corner mascot stands beside its bubble, to cover less of the page */
 html:not(.asking) #who{--br:24px}html:not(.asking) #who-tail{width:16px;margin-left:-8px}html:not(.asking) #who:not(.sky *){--turn:-90deg;--tx:calc(100% - 1px);--ty:50%;--long:16px;flex-direction:row;align-items:center;gap:14px}html:not(.asking) #who:not(.sky *)>.pal{margin-right:0}
 @media(prefers-reduced-motion:no-preference){.asking #who-say{animation:ask .35s ease-out}@keyframes ask{from{opacity:0;scale:.9}}}
