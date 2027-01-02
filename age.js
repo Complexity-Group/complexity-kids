@@ -1,5 +1,6 @@
 // The visitor's age group decides which look the site has. It loads in the head, so that a page never shows the wrong look first.
-// Until a visitor chooses, the site shows the version for ages 6 to 8. The choice is in a tab at the side of every page, or at the bottom on phones: open on the first page of a first visit, then folded.
+// Until a visitor chooses, the site shows the version for ages 6 to 8. The mascot of each version asks for the age in a speech bubble: open on the first page of a first visit, then folded to a small bubble with the age group.
+// On the home page the large mascot asks. On every other page, and for adults, a small one asks from the corner.
 // The choice is kept in the visitor's own browser. A link that ends in ?age=adult or ?age=9-12 also sets it.
 const LOOKS={__proto__:null,"0-5":"crayon","6-8":"badge","9-12":"network","13-18":"poster",adult:"classic"};
 {
@@ -11,7 +12,10 @@ age=localStorage.getItem("age-group")}catch(e){keeps=false;age=asked}
 let first=!LOOKS[age];
 try{if(localStorage.getItem("seen"))first=false;localStorage.setItem("seen","1")}catch(e){}
 const name=a=>a==="adult"?"Adult":a.replace("-","–");
-const wear=a=>{age=LOOKS[a]?a:null;const now=age||"6-8";root.dataset.look=LOOKS[now];for(const b of document.querySelectorAll("[data-age]"))b.setAttribute("aria-pressed",b.dataset.age===now);const t=document.querySelector("#who-tab");if(t)t.textContent=now==="adult"?"Adult":"Ages "+name(now)};
+// The home page has a place for the bubble beside each large mascot. Adults have none there, so theirs stays in the corner
+const place=()=>{const who=document.querySelector("#who");if(!who)return;const look=root.dataset.look,say=document.querySelector(".sky .say1");
+ if(!say||look==="classic")document.querySelector(".top").after(who);else if(look==="network")say.querySelector(".pal").after(who);else if(look==="poster")say.append(who);else say.after(who)};
+const wear=a=>{age=LOOKS[a]?a:null;const now=age||"6-8";root.dataset.look=LOOKS[now];for(const b of document.querySelectorAll("[data-age]"))b.setAttribute("aria-pressed",b.dataset.age===now);const t=document.querySelector("#who-tab");if(t)t.textContent=now==="adult"?"Adult":"Ages "+name(now);place()};
 wear(age);
 // Where a browser keeps nothing, the links carry the choice along
 const carry=()=>{if(!keeps&&age)for(const a of document.querySelectorAll('a[href]:not([href^="#"],[href^="mailto:"])')){const u=new URL(a.getAttribute("href"),location.href);if(u.origin===location.origin){u.searchParams.set("age",age);a.href=u.href}}};
@@ -22,10 +26,10 @@ const neurons=()=>{const sky=document.querySelector("#sky");if(!sky||root.datase
  sky.insertAdjacentHTML("beforeend",'<div id="groups" role="group" aria-label="View one category of terms"></div><div id="tools" role="group" aria-label="Network controls"><select id="go" aria-label="Choose a term"></select><button type="button" id="way">Find a path</button><button type="button" id="out" aria-label="Zoom out">−</button><button type="button" id="in" aria-label="Zoom in">+</button><button type="button" id="pause">Pause</button><button type="button" id="reset">Reset</button></div><section id="panel" aria-label="Details" hidden></section>');
  add("neurons-terms.js","neurons.js")};
 document.addEventListener("DOMContentLoaded",()=>{wear(age);carry();neurons();for(const y of document.querySelectorAll(".year"))y.textContent=new Date().getFullYear();
- // The tab with the age groups
- document.querySelector(".top").insertAdjacentHTML("afterend",'<aside id="who" class="ages" aria-label="Age group" data-nosnippet><button type="button" id="who-tab" aria-controls="who-box"></button><div id="who-box"><button type="button" id="who-shut" aria-label="Fold away">×</button><p id="who-q">For age-tailored viewing, how old is the visitor?</p><div role="group" aria-labelledby="who-q">'+Object.keys(LOOKS).map(a=>`<button type="button" data-age="${a}">${name(a)}</button>`).join("")+"</div></div></aside>");
+ // The mascot and its speech balloon, with a tail that points at the mascot
+ document.querySelector(".top").insertAdjacentHTML("afterend",'<aside id="who" class="ages" aria-label="Age group" data-nosnippet><div id="who-say"><svg id="who-tail" viewBox="0 0 32 60" preserveAspectRatio="none" aria-hidden="true"><path d="M1 0C2 24 8 44 24 59C21 42 25 20 31 0"/></svg><button type="button" id="who-tab" aria-controls="who-box"></button><div id="who-box"><button type="button" id="who-shut" aria-label="Fold away">×</button><div id="who-q">Would you like to tailor the site to the age of the visitor?</div><div role="group" aria-labelledby="who-q">'+Object.keys(LOOKS).map(a=>`<button type="button" data-age="${a}">${name(a)}</button>`).join("")+'</div></div></div><i class="pal"></i></aside>');
  const who=document.querySelector("#who"),tab=who.querySelector("#who-tab");
- const open=(on,focus)=>{root.classList.toggle("asking",on);tab.setAttribute("aria-expanded",on);if(focus)(on?who.querySelector("[aria-pressed=true]"):tab).focus({preventScroll:true});dispatchEvent(new Event("resize"))};
+ const open=(on,focus)=>{root.classList.toggle("asking",on);tab.setAttribute("aria-expanded",on);if(focus)(on?who.querySelector("[aria-pressed=true]"):tab).focus({preventScroll:true});if(focus&&who.closest(".sky"))who.scrollIntoView({block:"nearest"})};
  wear(age);open(first);
  tab.addEventListener("click",()=>open(true,true));who.querySelector("#who-shut").addEventListener("click",()=>open(false,true));
  who.addEventListener("keydown",e=>{if(e.key==="Escape")open(false,true)});
