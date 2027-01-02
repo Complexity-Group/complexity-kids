@@ -11,7 +11,8 @@ The website for complexitykids.org. Plain HTML, CSS, and JavaScript, with no bui
 | `books.css`, `adult-books.js` | What each version of the books page leaves out, and the layout, figures, search, and charts of the adult version |
 | `books-words.js` | The 17 ideas in words for ages 0 to 5, 6 to 8, 9 to 12, and 13 to 18 |
 | `/game-no-look-hoops` | Not a folder here. No-Look Hoops, the typing game, is a page of its own, served from the [game-no-look-hoops](https://github.com/Complexity-Kids/game-no-look-hoops) repository on the same domain |
-| `newsletter.html`, `contact.html`, `donate.html` | Pages in the menu |
+| `donate.html` | The Donate page, in the menu |
+| `newsletter.html`, `contact.html` | Linked in every footer, under Stay in touch |
 | `grown-ups.html` | Privacy, for parents and educators, with a switch to stop counting visits. Linked in every footer |
 | `visits.js` | Counts visits with Google Analytics. Set `ID` to the Measurement ID of this site. The typing game does not load it |
 | `styles.css` | Colors, type, and layout for every page |
