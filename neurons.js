@@ -88,9 +88,12 @@ function step(dt){
  if(age>4&&(next-=dt)<0){next=2+Math.random()*2.5;if(sel){spread(sel);next=6}else if(!route&&pulses.length<(small?3:grp?6:14)){const S=(grp?[...lit].filter(n=>n.links.some(shown)):busy).filter(n=>n.g1===1&&!(n.rest>0));if(S.length)fire(S[Math.random()*S.length|0])}}
 }
 // The network is stretched to fill the window. Each neuron keeps its natural shape.
-let RX,RY,RN,U,CX,CY,cyw,syw,cp,sp;
+const WIDE=.94; // Where the outermost cell bodies stop, as a share of the frame width. Their branches fill the rest
+// FW is the width of the frame on complexitygroup.org, so that both networks are as wide as each other
+const frameWidth=()=>Math.min(W,W-2*(innerWidth<=700?12:Math.max(20,(W-1216)/2)));
+let AX,FW,RX,RY,RN,U,CX,CY,cyw,syw,cp,sp;
 const turn=p=>{const x=p[0]*cyw+p[2]*syw,z=-p[0]*syw+p[2]*cyw;return[x,p[1]*cp-z*sp,p[1]*sp+z*cp]};
-function proj(p){const[x,y,z]=turn(p),s=3.4/(3.4-z),u=x*s,v=y*s,m=small?1:1+.42*Math.min(1,Math.abs(u*v)*2);return{x:CX+u*m*RX,y:CY-v*m*RY,z,s}}
+function proj(p){const[x,y,z]=turn(p),s=3.4/(3.4-z),u=x*s,v=y*s,m=small?1:1+.42*Math.min(1,Math.abs(u*v)*2);const t=u*m*RX/AX;return{x:CX+(small?u*RX:AX*t/(1+t**4)**.25),y:CY-v*m*RY,z,s}} // Toward the sides, the cells move closer together instead of leaving the frame
 function near(n,o){const x0=o[0]*n.cs+o[2]*n.sn,z0=o[2]*n.cs-o[0]*n.sn,[x,y,z]=turn([x0,o[1],z0]),s=3.4/(3.4-n.q.z-z);return{x:n.q.x+x*s*RN,y:n.q.y-y*s*RN,s,z}}
 // Each neuron drifts along its own slow, wandering course. Close neighbors ease apart.
 const ROAM=small?.05:.105; // How far the neurons wander
@@ -98,12 +101,12 @@ function drift(){
  N.forEach(n=>{n.w=n.p.map((v,q)=>v+ROAM*Math.sin(T*n.sp[q]+n.ph[q])+ROAM*.48*Math.sin(T*n.sp[q+3]*1.9+n.ph[q+3]));const a=T*n.spin+.22*Math.sin(T*.31+n.ph[6]);n.cs=Math.cos(a);n.sn=Math.sin(a)});
  for(let i=0;i<N.length;i++)for(let j=0;j<i;j++){const a=N[i].w,b=N[j].w,d=add(a,b,-1),r=Math.hypot(...d);if(r<.24&&r>1e-4){const f=(.24-r)*.45/r;for(let q=0;q<3;q++){a[q]+=d[q]*f;b[q]-=d[q]*f}}}}
 function backdrop(b){const k=7,w=Math.ceil(W/k),h=Math.ceil(H/k);if(fog.width!==w||fog.height!==h){fog.width=w;fog.height=h}fx.clearRect(0,0,w,h);fx.lineCap='round';
- for(const f of FAR){const x0=(f.x+.03*Math.sin(T*f.sp+f.ph))*w,y0=(f.y+.03*Math.cos(T*f.sp*.8+f.ph))*h,R=RN*f.k*1.35/k,a=f.ph+T*.03,ca=Math.cos(a),sa=Math.sin(a);fx.strokeStyle=fx.fillStyle=G[f.n.g].color;fx.globalAlpha=.2*b*f.k;
+ for(const f of FAR){const x0=(.5+((f.x-.5)*.78+.03*Math.sin(T*f.sp+f.ph))*frameWidth()/W)*w,y0=(f.y+.03*Math.cos(T*f.sp*.8+f.ph))*h,R=RN*f.k*1.35/k,a=f.ph+T*.03,ca=Math.cos(a),sa=Math.sin(a);fx.strokeStyle=fx.fillStyle=G[f.n.g].color;fx.globalAlpha=.2*b*f.k;
   f.n.seg.forEach((g,q)=>{if(q>7)return;fx.lineWidth=Math.max(.35,g.w*11*U*f.k/k);fx.beginPath();g.l.forEach(([i,j])=>{const p=f.n.live[i],o=f.n.live[j];fx.moveTo(x0+(p[0]*ca+p[2]*sa)*R,y0-p[1]*R);fx.lineTo(x0+(o[0]*ca+o[2]*sa)*R,y0-o[1]*R)});fx.stroke()});fx.beginPath();fx.arc(x0,y0,11*U*f.k/k,0,TAU);fx.fill()}
  cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.globalAlpha=1;cx.drawImage(fog,0,0,w*k,h*k)}
 
 function draw(){
- cx.clearRect(0,0,W,H);const wd=W>1000,o=open;CX=wd?W/2-180*o:W/2;CY=wd?H/2:H*(.5-.2*o);RX=(wd?W-360*o-230*o:W*.96)*.5*zoom*(wd?1:1-.12*o);RY=H*.48*zoom*(wd?1-.24*o:1-.55*o);RN=Math.sqrt(W*H)*.42*Math.sqrt(zoom)*(wd?1:1-.15*o);U=RN/345;if(small){RX=W*.395;RY=H*.37;CX=W/2+sx;CY=H/2+sy;RN=Math.sqrt(W*H)*.7;U=RN/345;pitch=0}cyw=Math.cos(yaw);syw=Math.sin(yaw);cp=Math.cos(pitch);sp=Math.sin(pitch);
+ cx.clearRect(0,0,W,H);const wd=W>1000,o=open;CX=wd?W/2-180*o:W/2;CY=wd?H/2:H*(.5-.2*o);FW=frameWidth();RX=(wd?Math.min(FW,W-590*o):FW)*.5*zoom*(wd?1:1-.12*o);AX=RX*WIDE;RY=H*.48*zoom*(wd?1-.24*o:1-.55*o);RN=Math.sqrt(W*H)*.42*Math.sqrt(zoom)*(wd?1:1-.15*o);U=RN/345;if(small){RX=W*.395;RY=H*.37;CX=W/2+sx;CY=H/2+sy;RN=Math.sqrt(W*H)*.7;U=RN/345;pitch=0}cyw=Math.cos(yaw);syw=Math.sin(yaw);cp=Math.cos(pitch);sp=Math.sin(pitch);
  // The network grows in: cell bodies, then dendrites, then axons.
  const part=(g,a,z)=>{const t=Math.max(0,Math.min(1,(g-a)/(z-a)));return 1-(1-t)**3},big=.72+.28*part(age,0,FULL+2);RX*=big;RY*=big;
  N.forEach(n=>n.g1=Math.max(0,Math.min(1,(age-n.t0)/3.4)));E.forEach(e=>e.g1=Math.max(0,Math.min(1,(age-Math.max(e.a.t0,e.b.t0)-.7)/3.2)));
@@ -147,13 +150,13 @@ let blocks=[];
 function blocked(){const c=cv.getBoundingClientRect();blocks=[...document.querySelectorAll(small?'#trio .told:not([hidden])':'#groups,#tools,#panel:not([hidden])'+(open<.3&&!grp?',h1 span,.front p,.front a':''))].map(e=>{const b=e.getBoundingClientRect();return[b.left-c.left-6,b.top-c.top-4,b.right-c.left+6,b.bottom-c.top+4]})}
 function labels(){
  const b=1;if(!(frame++%15))blocked();
- const boxes=[...blocks],body=N.filter(n=>n.f===1&&n.g1>.3).map(n=>{const r=n.r*n.q.s*U*.8;return[n.q.x-r,n.q.y-r,n.q.x+r,n.q.y+r,n]}),rank=n=>(n===sel||n===hover?100:0)+(lit&&lit.has(n)?20:0)+n.q.z+n.links.length*.03+(n.shown?.5:0),hit=(B,o)=>B[0]<o[2]&&B[2]>o[0]&&B[1]<o[3]&&B[3]>o[1];
+ const x0=!small&&open<.05&&tz<1.05?Math.max(4,(W-FW)/2):4,boxes=[...blocks],body=N.filter(n=>n.f===1&&n.g1>.3).map(n=>{const r=n.r*n.q.s*U*.8;return[n.q.x-r,n.q.y-r,n.q.x+r,n.q.y+r,n]}),rank=n=>(n===sel||n===hover?100:0)+(lit&&lit.has(n)?20:0)+n.q.z+n.links.length*.03+(n.shown?.5:0),hit=(B,o)=>B[0]<o[2]&&B[2]>o[0]&&B[1]<o[3]&&B[3]>o[1];
  cx.textBaseline='middle';cx.lineJoin='round';
  for(const n of[...N].sort((a,b)=>rank(b)-rank(a))){if((n.f<1&&n!==hover)||n.g1<.5){n.shown=false;n.la=0;continue}
   const big=n===sel||n===hover,fs=Math.round((W<(small?420:600)?11.5:13.5)*Math.min(1.2,.78+.24*n.q.s)*(big?1.2:1)*2)/2;cx.font=(big?700:600)+' '+fs+'px Manrope,system-ui,sans-serif';const w=cx.measureText(n.name).width,r=n.r*n.q.s*U*1.25+5,h=fs*.62;
   const spots=[[n.q.x+r,n.q.y],[n.q.x-r-w,n.q.y],[n.q.x-w/2,n.q.y-r-h],[n.q.x-w/2,n.q.y+r+h]],tryAt=[n.side||0,0,1,2,3];let ok=null;
   if(small)for(const k of[2,3])spots[k][0]=Math.max(8,Math.min(W-w-8,spots[k][0])); // In a small space, labels above and below stay inside the frame
-  for(const k of tryAt){const[x,y]=spots[k],B=[x-3,y-h,x+w+3,y+h];if(B[0]<4||B[2]>W-4||B[1]<4||B[3]>H-4||boxes.some(o=>hit(B,o))||body.some(o=>o[4]!==n&&hit(B,o)))continue;ok=[x,y];n.side=k;boxes.push(B);break}
+  for(const k of tryAt){const[x,y]=spots[k],B=[x-3,y-h,x+w+3,y+h];if(B[0]<x0||B[2]>W-x0||B[1]<4||B[3]>H-4||boxes.some(o=>hit(B,o))||body.some(o=>o[4]!==n&&hit(B,o)))continue;ok=[x,y];n.side=k;boxes.push(B);break}
   n.shown=!!ok;n.box=ok&&boxes[boxes.length-1];n.la=(n.la||0)+((ok?1:0)-(n.la||0))*.18;if(!ok)continue;
   cx.globalAlpha=b*(paused?1:n.la)*(big||lit?1:Math.max(.66,Math.min(1,.86+.4*n.q.z)));cx.lineWidth=5;cx.strokeStyle='rgba(235,232,225,.9)';cx.strokeText(n.name,...ok);cx.fillStyle='#22211d';cx.fillText(n.name,...ok)}}
 const lighter=()=>{if(slow<2){slow++;avg=16;size()}};
