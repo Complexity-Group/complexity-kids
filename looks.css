@@ -19,17 +19,17 @@
 /* The tail of the balloon grows from the point --tx, --ty on its edge. --turn: 0deg points down, 90deg left, 180deg up, -90deg right */
 #who-tail{position:absolute;left:var(--tx,calc(100% - 62px));top:var(--ty,100%);width:32px;height:var(--long,38px);margin-left:-16px;overflow:visible;transform-origin:50% 0;rotate:var(--turn,0deg)}#who-tail path{fill:#fff;stroke:var(--ink);stroke-width:var(--bw);stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .ages button{min-height:46px;padding:6px 10px;border:1.5px solid var(--ink);border-radius:23px;background:var(--page);color:var(--ink);font:400 1.25rem/1.2 var(--hand);cursor:pointer}.ages button:hover{background:#fff}.ages button[aria-pressed=true]{background:var(--yellow)}
-#who-box{position:relative;z-index:1;width:316px;padding:20px 22px 22px}#who-q{margin:0 0 14px;padding-inline:26px;text-align:center;font-size:1.3rem;line-height:1.25;text-wrap:balance}
+#who-box{position:relative;z-index:1;width:340px;padding:20px 22px 22px}#who-q{margin:0 0 14px;padding-inline:26px;text-align:center;font-size:1.2rem;line-height:1.25;text-wrap:balance}
 #who-box [role=group]{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}#who-box [data-age]{grid-column:span 2;padding:6px 4px;white-space:nowrap}#who-box [data-age]:nth-child(n+4){grid-column:span 3}
 #who #who-shut{position:absolute;top:6px;right:8px;width:44px;min-height:44px;padding:0;border:0;background:none;color:inherit;font:400 1.7rem/1 var(--read)}
 #who #who-tab{position:relative;z-index:1;display:block;min-height:44px;padding:6px 16px;border:0;border-radius:calc(var(--br) - var(--bw));background:none;color:var(--ink);white-space:nowrap}#who #who-tab:hover{background:none;text-decoration:underline;text-underline-offset:4px}
 html:not(.asking) #who-box,.asking #who #who-tab{display:none}
 [data-look=badge] #who{--bw:4px;--br:30px}[data-look=network] #who{--bw:3px;--br:34px}[data-look=poster] #who{--bw:4px;--br:30px}[data-look=classic] #who{--bw:1px;--br:26px;--pal:url(mascots/neuron.svg)}
-@media(min-width:761px){[data-look=classic] #who #who-box{width:270px;padding:14px 16px 16px}}
+@media(min-width:761px){[data-look=classic] #who #who-box{width:280px;padding:14px 16px 16px}[data-look=classic] #who #who-q{padding-inline:16px}[data-look=classic] #who #who-shut{top:-2px;right:-2px}}
 /* The neuron for adults. The glow sets it apart from the network behind it */
-html[data-look=classic] #who>.pal{width:66px;height:80px;background:var(--pal) center/contain no-repeat,radial-gradient(closest-side,var(--page) 55%,transparent)}html.asking[data-look=classic] #who>.pal{width:136px;height:156px;margin-right:0}
+html[data-look=classic] #who>.pal{width:66px;height:80px;background:var(--pal) center/contain no-repeat,radial-gradient(closest-side,var(--page) 55%,transparent)}html.asking[data-look=classic] #who>.pal{width:122px;height:140px;margin-right:0}
 @media(max-width:760px){html[data-look=classic] #who>.pal{width:54px;height:66px}html.asking[data-look=classic] #who>.pal{width:94px;height:108px}}
-@media(max-width:760px) and (max-height:700px){html.asking[data-look=classic] #who>.pal{width:62px;height:72px}}
+@media(max-width:760px) and (max-height:960px){html.asking[data-look=classic] #who>.pal{width:62px;height:72px}}
 /* On short screens it stands beside its open balloon, and on tablets above the controls of the network */
 @media(min-width:761px) and (max-height:760px){html.asking[data-look=classic] #who{--turn:-90deg;--tx:100%;--ty:50%;--long:30px;flex-direction:row;align-items:center;gap:22px}html.asking[data-look=classic] #who>.pal{width:100px;height:116px}}
 @media(min-width:761px) and (max-width:1060px){html[data-look=classic] #who:has(~main #sky){bottom:74px}}
@@ -38,27 +38,30 @@ html:not(.asking) #who{--br:24px}html:not(.asking) #who-tail{width:16px;margin-l
 @media(prefers-reduced-motion:no-preference){.asking #who-say{animation:ask .35s ease-out}@keyframes ask{from{opacity:0;scale:.9}}}
 @media print{#who{display:none}}
 @media(max-width:760px){.asking #who:not(.sky *){left:12px;right:12px;align-items:stretch}.asking #who>.pal{width:84px;height:80px;align-self:flex-end}
-#who>.pal{width:52px;height:52px}#who-box,.sky #who-box{width:auto;padding:16px 16px 18px}#who-box [role=group]{grid-template-columns:repeat(5,1fr);gap:6px}#who-box [data-age],#who-box [data-age]:nth-child(n+4){grid-column:auto;padding:6px 1px;font-size:1.05rem}
+#who>.pal{width:52px;height:52px}#who-box,.sky #who-box{width:auto;padding:16px 16px 18px}#who-box [role=group]{gap:6px}#who-box [data-age]{padding:6px 1px;font-size:1.05rem}
 html[data-look=classic] #who:has(~main #sky){bottom:70px}}
 
-@media(max-width:375px){#who-box [role=group]{grid-template-columns:repeat(6,1fr)}#who-box [data-age]{grid-column:span 2}#who-box [data-age]:nth-child(n+4){grid-column:span 3}}
 
 /* On the home page the large mascot asks, so the small one is not needed */
 .sky #who{position:relative;inset:auto;z-index:4;scroll-margin:130px 0 20px}.sky #who>.pal{display:none}
 /* Ages 0 to 8: the bubble is beside the mascot in the drawing, and covers the house and the arrows. On upright screens it is above the mascot */
 .sky>#who{--u:min(1svh,1.05vw,9px);--turn:90deg;--tx:0px;--ty:calc(100% - 62px);--long:calc(8*var(--u));position:absolute;left:calc(50% + 22*var(--u));bottom:max(66px,22*var(--u) - 62px);align-items:flex-start;max-width:calc(50% - 22*var(--u) - 12px)}
-html:not(.asking) .sky>#who{--tx:1px;--ty:50%;--long:calc(5*var(--u));bottom:calc(22*var(--u) - 24px)}.sky>#who #who-box{width:auto;max-width:316px}
+html:not(.asking) .sky>#who{--tx:1px;--ty:50%;--long:calc(5*var(--u));bottom:calc(22*var(--u) - 24px)}.sky>#who #who-box{width:auto;max-width:340px}
 .asking .sp:is(.house,.rise){visibility:hidden}
 @media(max-width:900px) and (orientation:portrait){html .sky>#who.ages{--turn:0deg;--tx:50%;--ty:100%;--long:min(54px,8*var(--u));left:12px;right:12px;bottom:calc(max(7%,9*var(--u)) + 42*var(--u) + 12px);max-width:none;align-items:center}.asking .sp:is(.house,.rise){visibility:visible}}
 @media(max-width:900px) and (orientation:portrait){.sky>#who #who-box{max-width:340px}}
 @media(max-width:700px){.sky>#who{--u:min(.82svh,1.7vw)}.asking main>section.sky:has(>#who){min-height:780px}}
 /* Ages 9 to 12: under the mascot, above the headline */
 [data-look=network] .sky #who{--turn:180deg;--tx:50%;--ty:0px;--long:34px;align-items:center;margin:16px 0 20px}html:not(.asking)[data-look=network] .sky #who{--long:26px;margin-top:8px}
-@media(min-width:761px){[data-look=network] .sky #who-box{width:460px;padding:16px 24px 20px}[data-look=network] .sky #who-box [role=group]{grid-template-columns:repeat(5,1fr)}[data-look=network] .sky #who-box [data-age]{grid-column:auto}}@media(min-width:761px) and (max-width:1000px){[data-look=network] .say1 p{max-width:17em}}
+@media(min-width:1000px){[data-look=network] .sky #who-box{width:600px;padding:16px 24px 20px}[data-look=network] .sky #who-box [role=group]{grid-template-columns:repeat(5,1fr)}[data-look=network] .sky #who-box [data-age]{grid-column:auto}}@media(min-width:761px) and (max-width:1000px){[data-look=network] .say1 p{max-width:17em}}
 /* Ages 13 to 18: above the mascot, which makes room for the open bubble */
 [data-look=poster] .sky #who{position:absolute;right:calc(var(--edge) + 5vw);bottom:min(50% + min(19.3vw,294px) + 14px,100% - 64px)}
-[data-look=poster] .sky #who{--long:44px}html:not(.asking)[data-look=poster] .sky #who{--tx:50%;--ty:100%;--long:22px}[data-look=poster] .sky #who-box{width:340px}.asking[data-look=poster] .sky #who{top:20px;bottom:auto}.asking[data-look=poster] .say1>.pal{top:250px;bottom:16px;translate:none;aspect-ratio:auto;background-position:center top}
+[data-look=poster] .sky #who{--long:44px}html:not(.asking)[data-look=poster] .sky #who{--tx:50%;--ty:100%;--long:22px}[data-look=poster] .sky #who-box{width:370px}.asking[data-look=poster] .sky #who{top:20px;bottom:auto}.asking[data-look=poster] .say1>.pal{top:250px;bottom:16px;translate:none;aspect-ratio:auto;background-position:center top}
 @media(max-width:860px){[data-look=poster] .sky #who-box{width:auto}[data-look=poster] .sky #who{align-items:stretch}html:not(.asking)[data-look=poster] .sky #who{align-items:flex-end}[data-look=poster] .sky #who,.asking[data-look=poster] .sky #who{position:relative;inset:auto;order:8;margin-top:24px;--tx:50%}.asking[data-look=poster] .say1>.pal.pal{margin-top:36px}[data-look=poster] .say1>.pal.pal{aspect-ratio:344/316}html:not(.asking)[data-look=poster] .say1>.pal.pal{margin-top:16px}}
+
+/* The labels in the balloon, sized for the width of each typeface */
+[data-look=badge] #who-box [data-age]{font-size:1.15rem}[data-look=network] #who-box [data-age]{font-size:1rem}[data-look=poster] #who-box [data-age]{font-size:.86rem}[data-look=poster] #who-q{font-size:1.1rem}
+@media(max-width:375px){[data-look=network] #who-box [data-age]{font-size:.92rem}[data-look=classic] #who-box [data-age]{font-size:.92rem}[data-look=poster] #who-box [data-age]{font-size:.76rem}[data-look=poster] #who-q{font-size:1rem}}
 
 /* What only some looks show: the class "for" and the looks it is for. It works on any element, but one that has a flex or grid layout of its own loses it */
 .for{display:none!important}

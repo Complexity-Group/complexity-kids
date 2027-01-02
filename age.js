@@ -11,11 +11,11 @@ try{if(LOOKS[asked]){localStorage.setItem("age-group",asked);
 age=localStorage.getItem("age-group")}catch(e){keeps=false;age=asked}
 let first=!LOOKS[age];
 try{if(localStorage.getItem("seen"))first=false;localStorage.setItem("seen","1")}catch(e){}
-const name=a=>a==="adult"?"Adult":a.replace("-","–");
+const name=a=>a==="adult"?"Adult":"Ages "+a.replace("-","–");
 // The home page has a place for the bubble beside each large mascot. Adults have none there, so theirs stays in the corner
 const place=()=>{const who=document.querySelector("#who");if(!who)return;const look=root.dataset.look,say=document.querySelector(".sky .say1");
  if(!say||look==="classic")document.querySelector(".top").after(who);else if(look==="network")say.querySelector(".pal").after(who);else if(look==="poster")say.append(who);else say.after(who)};
-const wear=a=>{age=LOOKS[a]?a:null;const now=age||"6-8";root.dataset.look=LOOKS[now];for(const b of document.querySelectorAll("[data-age]"))b.setAttribute("aria-pressed",b.dataset.age===now);const t=document.querySelector("#who-tab");if(t)t.textContent=now==="adult"?"Adult":"Ages "+name(now);place()};
+const wear=a=>{age=LOOKS[a]?a:null;const now=age||"6-8";root.dataset.look=LOOKS[now];for(const b of document.querySelectorAll("[data-age]"))b.setAttribute("aria-pressed",b.dataset.age===now);const t=document.querySelector("#who-tab");if(t)t.textContent=name(now);place()};
 wear(age);
 // Where a browser keeps nothing, the links carry the choice along
 const carry=()=>{if(!keeps&&age)for(const a of document.querySelectorAll('a[href]:not([href^="#"],[href^="mailto:"])')){const u=new URL(a.getAttribute("href"),location.href);if(u.origin===location.origin){u.searchParams.set("age",age);a.href=u.href}}};
@@ -27,7 +27,7 @@ const neurons=()=>{const sky=document.querySelector("#sky");if(!sky||root.datase
  add("neurons-terms.js","neurons.js")};
 document.addEventListener("DOMContentLoaded",()=>{wear(age);carry();neurons();for(const y of document.querySelectorAll(".year"))y.textContent=new Date().getFullYear();
  // The mascot and its speech balloon, with a tail that points at the mascot
- document.querySelector(".top").insertAdjacentHTML("afterend",'<aside id="who" class="ages" aria-label="Age group" data-nosnippet><div id="who-say"><svg id="who-tail" viewBox="0 0 32 60" preserveAspectRatio="none" aria-hidden="true"><path d="M1 0C2 24 8 44 24 59C21 42 25 20 31 0"/></svg><button type="button" id="who-tab" aria-controls="who-box"></button><div id="who-box"><button type="button" id="who-shut" aria-label="Fold away">×</button><div id="who-q">Would you like to tailor the site to the age of the visitor?</div><div role="group" aria-labelledby="who-q">'+Object.keys(LOOKS).map(a=>`<button type="button" data-age="${a}">${name(a)}</button>`).join("")+'</div></div></div><i class="pal"></i></aside>');
+ document.querySelector(".top").insertAdjacentHTML("afterend",'<aside id="who" class="ages" aria-label="Versions of this site" data-nosnippet><div id="who-say"><svg id="who-tail" viewBox="0 0 32 60" preserveAspectRatio="none" aria-hidden="true"><path d="M1 0C2 24 8 44 24 59C21 42 25 20 31 0"/></svg><button type="button" id="who-tab" aria-controls="who-box"></button><div id="who-box"><button type="button" id="who-shut" aria-label="Fold away">×</button><div id="who-q">This site comes in five versions. Which one would you like to see?</div><div role="group" aria-labelledby="who-q">'+Object.keys(LOOKS).map(a=>`<button type="button" data-age="${a}">${name(a)}</button>`).join("")+'</div></div></div><i class="pal"></i></aside>');
  const who=document.querySelector("#who"),tab=who.querySelector("#who-tab");
  const open=(on,focus)=>{root.classList.toggle("asking",on);tab.setAttribute("aria-expanded",on);if(focus)(on?who.querySelector("[aria-pressed=true]"):tab).focus({preventScroll:true});if(focus&&who.closest(".sky"))who.scrollIntoView({block:"nearest"})};
  wear(age);open(first);
