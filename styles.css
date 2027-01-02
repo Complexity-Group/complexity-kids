@@ -61,6 +61,14 @@ main>section.sky{position:relative;isolation:isolate;overflow:hidden;height:calc
 .sp.swim{left:0;bottom:2.5%;width:calc(10*var(--u));animation:swim 26s linear infinite}
 @media(max-width:700px){.sp.house{right:4%;width:calc(14*var(--u))}.sp.tree1{left:3%;width:calc(12*var(--u))}.sp.tree2{display:none}.sp.cloud{width:calc(21*var(--u));top:calc(50% + 2.5*var(--u))}.sp.cloud i{top:calc(11*var(--u))}.sp.sun{width:calc(18*var(--u));top:calc(50% + .5*var(--u));right:4%}}@media(max-width:700px){main>section.sky{min-height:690px}}
 @media(max-width:900px){.sp.rise{display:none}}
+/* On wider screens the drawing fills the space that the words leave, and its parts are sized to that space (cqh), so that they never cover each other */
+@supports(width:1cqh){@media(min-width:701px){
+:is([data-look=crayon],[data-look=badge]) main>section.sky{display:flex;flex-direction:column}
+:is([data-look=crayon],[data-look=badge]) .say1{flex:none;padding-top:clamp(18px,4.5svh,64px)}:is([data-look=crayon],[data-look=badge]) .say1 h1{font-size:clamp(3.1rem,min(8.4vw,13svh),7.4rem)}.asking:is([data-look=crayon],[data-look=badge]) .say1 h1{font-size:clamp(3.1rem,min(8.4vw - 18px,13svh),7.4rem)}
+:is([data-look=crayon],[data-look=badge]) .stage{position:relative;inset:auto;flex:1;min-height:0;container-type:size}
+:is([data-look=crayon],[data-look=badge]) .stage>.sp{--u:min(1.8cqh,1.05cqw,9px)}
+:is([data-look=crayon],[data-look=badge]) .sp.sun{top:max(1.5*var(--u),50% - 34*var(--u))}:is([data-look=crayon],[data-look=badge]) .sp.cloud{top:max(2.5*var(--u),50% - 32*var(--u))}
+}}
 .still{position:absolute;z-index:4;right:16px;bottom:14px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:22px;background:var(--page);color:var(--ink);font:400 1.2rem/1.2 var(--hand);cursor:pointer}
 .paused *,.away *{animation-play-state:paused!important}
 @keyframes drift{to{transform:translateX(5vw)}}@keyframes rain{0%{transform:translateY(0);opacity:0}12%{opacity:1}75%{opacity:1}100%{transform:translateY(calc(15*var(--u)));opacity:0}}@keyframes rise{0%{transform:none;opacity:0}20%,70%{opacity:1}100%{transform:translateY(calc(-13*var(--u)));opacity:0}}@keyframes hi{from{transform:rotate(-2.5deg)}to{transform:rotate(3deg)}}@keyframes hop{40%{transform:translateY(-14%)}70%{transform:none}84%{transform:translateY(-4%)}}@keyframes swim{from{transform:translateX(100vw) }to{transform:translateX(-20vw)}}

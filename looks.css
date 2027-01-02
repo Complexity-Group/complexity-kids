@@ -22,8 +22,6 @@
 html:not(.asking) #who-box,.asking #who-tab{display:none}
 /* On wider screens the page makes room for the open age box, so the box covers nothing */
 @media screen and (min-width:761px){html.asking body{padding-right:200px}}
-/* The sun makes room for the open tab */
-@media(min-width:761px){.sp.sun{transition:translate .3s}.asking .sp.sun{translate:-152px 26px}}
 @media print{#who{display:none}}
 @media(min-width:1000px){.asking[data-look=network] #web{right:200px}.asking[data-look=network] .say1{padding-right:220px}}@media(min-width:1000px) and (max-width:1500px){.asking[data-look=network] .say1 p{max-width:24ch}}
 @media(max-width:760px){#who{top:auto;bottom:calc(12px + env(safe-area-inset-bottom));left:12px;right:auto;translate:none}.asking #who{left:0;right:0;bottom:0}
