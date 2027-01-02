@@ -39,12 +39,12 @@ h1 em{font-style:normal}.g{flex:none;display:block;width:50px;height:50px;backgr
 .cols h2{font:400 1.35rem/1.2 var(--hand);letter-spacing:0;margin-bottom:8px}.cols ul{list-style:none;margin:0;padding:0}.cols li a{display:inline-flex;align-items:center;min-height:40px;text-decoration:none;overflow-wrap:anywhere}.cols li a:hover{text-decoration:underline}
 .end{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1.5px solid var(--ink);padding:6px 0}.end a{display:inline-flex;align-items:center;min-height:44px}@media(max-width:720px){.end{flex-wrap:wrap;gap:0 16px}.end>span{flex:0 0 100%;padding-top:10px;font-size:.92rem}}.ein{white-space:nowrap}
 @media(max-width:860px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols .mark{grid-column:1/-1;padding:28px 0 24px}.cols>div+div{border-left:0;border-top:1.5px solid var(--ink);padding:22px 0 26px}.cols>div+div+div{border-left:1.5px solid var(--ink);padding-left:20px}}
-.wave{background:var(--page)}
+.wave{background:var(--page);overflow-x:clip}
 
 .hero{text-align:center;padding-top:clamp(28px,4vw,52px);padding-bottom:0}.hero h1{max-width:17em;margin:auto}
 .hero [data-art]{max-width:1000px;margin:clamp(8px,2vw,24px) auto 26px}
 .under{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px;padding-block:26px clamp(36px,4vw,56px)}.under p{max-width:52ch}
-@media(max-width:620px){.hero [data-art]{margin-inline:-14px}.hero [data-art] svg{height:50vw}.hero .ink{stroke-width:4.2}}
+@media(max-width:620px){.hero [data-art]{margin-inline:-14px}.hero .w{font-size:30px}.hero .ink{stroke-width:4.2}}
 
 /* The moving drawing on the home page */
 main>section.sky{position:relative;isolation:isolate;overflow:hidden;height:calc(100vh - var(--top));height:calc(100svh - var(--top));min-height:560px;max-height:960px;padding:0;text-align:center}
@@ -146,3 +146,6 @@ input,select{width:100%;min-height:48px;padding:0 14px;border:1.5px solid var(--
 #resources{display:block}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;margin-top:14px}.two>div{display:flex;gap:18px}.two [data-art]{flex:none;width:92px}.two>div>div:last-child{display:flex;flex-direction:column;align-items:flex-start}.two h4{margin:0;font:400 1.35rem/1.2 var(--hand)}#resources .btn{margin-top:auto}.two p{margin-bottom:14px}
 @media(min-width:861px){.five>#activities{grid-column:span 2;display:block}.five>#resources{grid-column:span 4}#activities [data-art]{height:92px;margin-bottom:12px}#activities svg{width:auto;height:100%}}
 @media(max-width:620px){.two{grid-template-columns:minmax(0,1fr)}.two [data-art]{width:76px}}
+/* Beside the open age box there is less room, so the menu sits under the logo there too */
+@media screen and (min-width:761px) and (max-width:1060px){html.asking{--top:110px}html.asking .top{display:block;padding:0}html.asking .top .logo{padding-left:20px}html.asking .top nav{border-top:1.5px solid var(--ink)}html.asking .top nav a{flex:auto;min-width:0;min-height:42px}html.asking .top nav a:first-child{border-left:0}html.asking .top nav a:last-child{padding-right:10px}}
+@media(max-width:350px){html .top .logo span{font-size:1.3rem}html .foot .logo{gap:10px}html .foot .logo span{font-size:1.5rem}html .foot .logo .g{width:60px;height:60px}.top nav a{font-size:.92rem;padding:4px 2px}}
