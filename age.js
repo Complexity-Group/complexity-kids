@@ -30,6 +30,9 @@ document.addEventListener("DOMContentLoaded",()=>{wear(age);carry();neurons();fo
  document.querySelector(".top").insertAdjacentHTML("afterend",'<aside id="who" class="ages" aria-label="Versions of this site" data-nosnippet><div id="who-say"><svg id="who-tail" viewBox="0 0 32 60" preserveAspectRatio="none" aria-hidden="true"><path d="M1 0C2 24 8 44 24 59C21 42 25 20 31 0"/></svg><button type="button" id="who-tab" aria-controls="who-box"></button><div id="who-box"><button type="button" id="who-shut" aria-label="Fold away">×</button><div id="who-q">This site comes in five versions. Which one would you like to see?</div><div role="group" aria-labelledby="who-q">'+Object.keys(LOOKS).map(a=>`<button type="button" data-age="${a}">${name(a)}</button>`).join("")+'</div><div id="who-note">Your choice stays in this browser.</div></div></div><i class="pal"></i></aside>');
  const who=document.querySelector("#who"),tab=who.querySelector("#who-tab");
  const open=(on,focus)=>{root.classList.toggle("asking",on);tab.setAttribute("aria-expanded",on);if(focus)(on?who.querySelector("[aria-pressed=true]"):tab).focus({preventScroll:true});if(focus&&who.closest(".sky"))who.scrollIntoView({block:"nearest"})};
+ // The balloon is placed in the units of the drawing (--u), so it has to know how large the mascot is: 46 units wide
+ const guy=document.querySelector(".guy");
+ if(guy&&"ResizeObserver"in window)new ResizeObserver(()=>{if(guy.offsetWidth)who.style.setProperty("--u",guy.offsetWidth/46+"px")}).observe(guy);
  wear(age);open(first);
  tab.addEventListener("click",()=>open(true,true));who.querySelector("#who-shut").addEventListener("click",()=>open(false,true));
  who.addEventListener("keydown",e=>{if(e.key==="Escape")open(false,true)});
