@@ -171,3 +171,7 @@ html:not([data-look=classic]) :is(#net,#groups,#tools,#panel){display:none}
 [data-look=classic] :is(.hello,.pal:not(#who>.pal)){display:none!important}[data-look=classic] .pair:has(>.hello){grid-template-columns:minmax(0,1fr)}
 @media(max-width:860px){[data-look=poster] .say1>.pal{position:static;order:9;width:min(100%,420px);margin:28px auto 0;translate:none}[data-look=poster] .sky{height:auto;max-height:none;padding-bottom:36px}[data-look=poster] .say1 h1{font-size:clamp(2.7rem,9.4vw,5rem)}}
 @media(max-height:900px) and (min-width:761px){.asking[data-look=network] .say1 p{display:none}}@media(max-height:760px) and (min-width:761px){.asking[data-look=network] .say1>.pal{height:84px}.asking[data-look=network] .say1 h1{max-width:none;font-size:2.5rem}}
+/* The six menu items also have to fit beside the logo on small tablets, and on the narrowest phones */
+@media(min-width:721px) and (max-width:1000px){html[data-look] .top nav a{min-width:0;padding-inline:12px}html[data-look] .top nav a:last-child{padding-inline:14px}}
+@media(min-width:721px) and (max-width:800px){html[data-look] .top nav a{padding-inline:9px}html[data-look]:is([data-look=crayon],[data-look=badge],[data-look=network]) .top nav a{font-size:1.1rem}html[data-look=network] .top nav a{font-size:1rem}}
+@media(max-width:350px){html[data-look=badge] .top nav a{font-size:1.02rem}html[data-look=network] .top nav a{font-size:.84rem}html[data-look=network] .top nav a:last-child{margin-inline:4px;padding-inline:9px}}
