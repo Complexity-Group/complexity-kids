@@ -17,9 +17,9 @@ The website for complexitykids.org. Plain HTML, CSS, and JavaScript, with no bui
 | `visits.js` | Counts visits with Google Analytics. Set `ID` to the Measurement ID of this site. The typing game does not load it |
 | `styles.css` | Colors, type, and layout for every page |
 | `looks.css` | The looks for ages 6 to 8, 9 to 12, 13 to 18, and adults. Ages 0 to 5 use `styles.css` alone |
-| `age.js` | The age choice: a tab at the side of every page, or at the bottom on phones. It is open on the first page of a first visit and folded after that. It remembers the choice and sets the look on every page. Until a visitor chooses, the site shows the version for ages 6 to 8. Links that end in `?age=adult` or `?age=9-12` also set it |
+| `age.js` | The age choice. The mascot of each version asks for it in a speech balloon: the large mascot on the home page, and a small one in the corner of every other page. The balloon is open on the first page of a first visit and folded after that. It remembers the choice and sets the look on every page. Until a visitor chooses, the site shows the version for ages 6 to 8. Links that end in `?age=adult` or `?age=9-12` also set it |
 | `marks/` | The logo mark for each look |
-| `mascots/` | The brain mascot for each look. Adults have none yet |
+| `mascots/` | The mascot for each look: a brain for the younger ones, and a neuron for adults |
 | `web.js` | The network to pull on, at the top of the home page for ages 9 to 12 |
 | `neurons.js`, `neurons-terms.js` | The network of terms at the top of the home page for adults |
 | `sitemap.xml`, `robots.txt` | For search engines: the list of pages, and leave to read them all. Add a line to the sitemap for each new page |
